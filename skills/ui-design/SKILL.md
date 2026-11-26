@@ -19,6 +19,8 @@ license: MIT
 
 阶段总纲见 [docs/ui-design.md](../../docs/ui-design.md)，判定真源见 [评审标准](../../docs/frontend-review-standard.md)，工程方法见 [通用方法](../../docs/frontend-engineering-methods.md)。加载其它 skill 时使用当前 coding agent 提供的 skill 加载机制；相关文件位于本仓 `skills/`。
 
+**owner 的个人交互偏好**：涉及选中态、卡片悬停、强调边框、原位展开、底部图标栏这几类交互时，先读 [owner-motion-preferences](references/owner-motion-preferences.md)。它是 owner 明确表达的偏好基线，**不是全局标准**——项目 DESIGN.md 与 tokens 始终优先。苹果风及任何设计流派只是参考源，不是标准。
+
 ## 交付定义（DoD）
 
 | 块 | 必须做到 | 细则 |
