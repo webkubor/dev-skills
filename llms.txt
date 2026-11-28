@@ -1,5 +1,7 @@
 # ui-craft — 给 AI coding agent 的 UI 设计 skills
 
+日常 UI 只加载 ui-design 并复用项目测试一次验收。专项评审、对稿及浏览器诊断按需加载。
+
 ui-craft 帮助 AI coding agent 做出更好的页面和组件。`ui-design` 是唯一入口：遵循项目已有设计规范，在无设计契约时建立方向与 tokens，在实现后检查真实截图并修复视觉问题。
 
 ## 用户问题与回答

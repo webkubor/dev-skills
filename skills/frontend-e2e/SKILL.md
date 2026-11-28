@@ -1,7 +1,7 @@
 ---
 name: frontend-e2e
 version: 0.1.0
-description: "前端页面'完成/对齐 PRD/可移待验证'的浏览器结构化验收——使用当前环境浏览器与可用遥测取证，逐区逐字段逐交互 diff，禁止关键词命中当验证。触发条件: 声称某前端页做完/对齐原型、移待验证前、验收 UI。触发词: 验收、对齐 PRD、移待验证、页面做完了、浏览器验证、E2E、UI 验证。"
+description: "需要跨页面或逐字段的验收矩阵时调用。日常交互在 ui-design 内复用项目测试。"
 license: MIT
 author: cortexos
 category: software-development

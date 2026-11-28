@@ -26,6 +26,8 @@ Use it for everyday components as well as full pages. It gives the agent a concr
 npx skills add webkubor/ui-craft
 ```
 
+For everyday interaction fixes, load only the main skill and verify once with the project’s existing tests. Load specialist guidance when the task calls for it.
+
 Then ask your coding agent to use `ui-design` for the UI task. For example:
 
 > Improve this project's UI. Read its DESIGN.md and design tokens first, follow the ui-design skill, then inspect the real page in a browser and fix the visual issues you find.
