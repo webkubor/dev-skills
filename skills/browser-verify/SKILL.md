@@ -1,6 +1,6 @@
 ---
 name: browser-verify
-description: UI 视觉验证方法论（截图取证/双主题/移动端/白屏诊断/读屏上值的 DoD 流程）。使用当前环境可用的浏览器能力，本 skill 提供验收清单与诊断技巧；browser-harness(CDP) 是可选驱动示例。触发："看渲染 / 截图验证 / UI DoD / 双主题核对 / 白屏排查"。
+description: "浏览器取证或渲染诊断参考。需要定位白屏、驱动或截图异常时调用。"
 version: 1.0.0
 ---
 
