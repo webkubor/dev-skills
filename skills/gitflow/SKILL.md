@@ -94,7 +94,7 @@ gitflow（你面对的）  ── 触发词路由 ──>  分支/提交/冲突/
 
 ## 提交信息格式（Agent 自动写，你不用背）
 
-`finish` 生成的提交信息复用本机 CS 真源规范（`commit_convention` / `git-branch-policy` / `git-attribution`）：
+`finish` 生成的提交信息遵循本技能的提交约定：
 
 ```
 feat: 加登录页手机号验证

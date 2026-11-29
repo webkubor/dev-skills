@@ -1,7 +1,6 @@
 # webkubor 的 Git 个人兜底规则
 
-> 适用范围：**没有公司/项目专属 Git 规则时的默认口径**。公司仓（ModelGo 等）有 `cs rule repo-ownership` §2 等更具体的规则，那些优先；本文件是个人仓和通用场景的兜底，由 gitflow / pr-contributor 两个 skill 在执行时加载。
-> 真源就是本文件；CS 侧的 `commit_convention`、`git-branch-policy`、`git-attribution` 规则与此同步，不分叉。
+> 适用范围：**没有公司/项目专属 Git 规则时的默认口径**。优先遵循所在仓库的规则。本文件是个人仓和通用场景的兜底，由 gitflow / pr-contributor 两个 skill 在执行时加载。
 
 ## 1. 分支
 
@@ -66,4 +65,3 @@ git log -1 --format='%ae %an'
 - 本地分支合入远端主干后即可删（`git branch -d`，删不掉说明还有没合的，先查再 `-D`）。
 
 ---
-来源：本机 CS 规则 `commit_convention` / `git-branch-policy` / `git-attribution` 收敛（2026-11-27），实例均来自实际踩坑。

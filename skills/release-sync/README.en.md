@@ -36,9 +36,9 @@ release gate — sync them on publish, or fail the publish.
 
 Code moves to `0.15.1`, but:
 
-- the **category ledger** (`vite-plugins/README.md` version column) still shows the old version
+- the **category ledger** (`release-ledger.md` version column) still shows the old version
 - the package's own `SKILL.md` `version:` is even older
-- `cs skill validate` goes red, and nobody can tell which version is installed
+- The documented version becomes stale, and nobody can tell which version is installed
 
 The root cause is not laziness — **nothing turns red when docs go stale**. release-sync makes
 "docs version must equal `package.json`" a mechanical check: rewrite on release, fail otherwise.
@@ -49,7 +49,7 @@ On publish (before `npm publish` / on `v*` tag), writes `package.json#version` i
 
 | Target | What | If missing |
 |---|---|---|
-| **Ledger version column** | the package's row in `<pkg>/../README.md` | row absent → exit 1, block publish |
+| **Ledger version column** | the package's row in `<pkg>/release-ledger.md` | row absent → exit 1, block publish |
 | **SKILL.md frontmatter `version:`** | the package's own skill version (SKILL_SPEC strong-sync rule) | no SKILL.md → skip, not an error |
 
 **It never touches** "feature-introduced-version" marks like `0.10.0+` in docs — those are
@@ -115,12 +115,12 @@ done
 
 | Piece | Note |
 |---|---|
-| `SKILL.md` / `scripts/` | the skill + sync script (canonical source in CortexOS; one change, sync everywhere) |
+| `SKILL.md` / `scripts/` | the skill + sync script |
 | `install-version-gate.sh` | one-click onboarding (copy + wire prepublishOnly) |
 | CHANGELOG / Release | `v*` tag auto-builds a release and **enforces tag == SKILL version** |
-| Companion gates | `prepublish-gate` (artifact/CHANGELOG), `readme-gate` (README first-screen) — same CortexOS release-gate suite |
+| Companion gates | `prepublish-gate` (artifact/CHANGELOG), `readme-gate` (README first-screen) |
 
-Already wired into **7 real repositories** (2 Vite plugins + 4 dsh plugins + cs-mcp), covering
+Already wired into **7 real repositories** (2 Vite plugins + 4 dsh plugins and other npm packages), covering
 multi-column ledgers / scoped package names / no-ledger layouts.
 
 ## License

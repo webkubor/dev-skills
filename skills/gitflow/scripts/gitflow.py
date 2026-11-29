@@ -31,7 +31,6 @@ def out(text=""):
     print(text)
 
 
-# 提交格式复用本机 CS 规则：commit_convention / git-branch-policy / git-attribution。
 # ① Conventional Commits 的 type；② author 交给 ~/.gitconfig 的 includeIf 解析，
 # 脚本绝不用 -c / --author 临时覆盖；③ 末尾必须带 Agent: trailer。
 COMMIT_TYPES = {
@@ -51,7 +50,7 @@ def infer_type(branch_name):
 
 
 def commit_message(subject, kind=None, agent="opencode/webkubor"):
-    """生成符合 CS 规范的提交信息：type: subject + 空行 + Agent trailer。"""
+    """生成提交信息：type: subject + 空行 + Agent trailer。"""
     subject = (subject or "").strip() or "更新代码"
     head = subject.splitlines()[0]
     first = head.split(":", 1)[0].strip()

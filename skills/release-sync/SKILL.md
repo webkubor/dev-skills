@@ -16,19 +16,18 @@ metadata:
 
 # Release Sync — 发版版本号自动同步
 
-> 本技能随 `webkubor/dev-skills` 集合仓发布（`skills/release-sync/`）；CortexOS 内保留登记形态（`CortexOS/skills/release-sync/`），
-> 真源脚本在 `CortexOS/scripts/release-gate/`，由 `check-release-gate-sync --fix` 下发到各仓。
+> 本技能随 `webkubor/dev-skills` 集合仓发布（`skills/release-sync/`）。
 
 ## 概述
 
-Vite/Node 包发新版本时，把 `package.json` 里的 `version` 自动写进所有「记录当前版本」的文档，并校验一致性。解决最常见的老化：代码迭代了新版本，但分类台账（`vite-plugins/README.md` 版本列）、包自带 `SKILL.md` 的 `version` 还停在旧版本——`cs skill validate` 因此标红，人类/agent 也分不清装的是不是最新。
+Vite/Node 包发新版本时，把 `package.json` 里的 `version` 自动写进所有「记录当前版本」的文档，并校验一致性。解决最常见的老化：代码迭代了新版本，但分类台账（`release-ledger.md` 版本列）、包自带 `SKILL.md` 的 `version` 还停在旧版本——版本信息失准，人类/agent 也分不清装的是不是最新。
 
 本 Skill 把「多个版本号位置对齐」这个约定做成可执行脚本，挂进 `prepublishOnly`，发版即同步、同步即校验。它区分两类版本号并**只动该动的那类**（见「使用说明」）。
 
 ## 触发条件
 
 - 准备 `npm publish` 发新版、或打 `v*` tag 时，希望台账和 SKILL 版本跟着走
-- 发版后有人发现 `vite-plugins/README.md` 版本列、或某仓库 `SKILL.md` 的 `version` 滞后于 `package.json`
+- 发版后有人发现 `release-ledger.md` 版本列、或某仓库 `SKILL.md` 的 `version` 滞后于 `package.json`
 - 要审计「目前哪些仓库的文档版本号落后了、落后到多少」
 - 给一个新的 npm 包接入发版门禁时，把本脚本一并接上
 
@@ -49,7 +48,7 @@ node scripts/version-sync-gate.mjs /绝对/路径/到/包   # 或 相对路径
 
 新增一个包要接入时，两步：
 
-1. 把 `scripts/version-sync-gate.mjs` 拷进包目录的 `scripts/`（真源在 `CortexOS/scripts/release-gate/`，用同步脚本下发）；默认以脚本所在目录的上一级为包目录，也可传参数指向任意包目录
+1. 把 `scripts/version-sync-gate.mjs` 拷进包目录的 `scripts/`；默认以脚本所在目录的上一级为包目录，也可传参数指向任意包目录
 2. 在 `package.json#scripts.prepublishOnly` 末尾接上：
 
 ```json
@@ -60,7 +59,7 @@ node scripts/version-sync-gate.mjs /绝对/路径/到/包   # 或 相对路径
 
 | 动作 | 目标 | 找不到怎么办 |
 |---|---|---|
-| 台账版本列同步 | `<包目录>/../README.md`（分类台账）里对应插件行的版本号 → 当前 version | 找不到该行 → exit 1 拦下（插件没登记进台账） |
+| 台账版本列同步 | `<包目录>/release-ledger.md`（分类台账）里对应插件行的版本号 → 当前 version | 找不到该行 → exit 1 拦下（插件没登记进台账） |
 | SKILL.md version 同步 | 包根 `SKILL.md` 的 frontmatter `version:` → 当前 version | 无 SKILL.md 或无 version 字段 → 跳过/提示，不拦 |
 | 一致性校验 | 幂等可重复，不产生无意义 diff | — |
 
@@ -69,17 +68,11 @@ node scripts/version-sync-gate.mjs /绝对/路径/到/包   # 或 相对路径
 ## 环境要求
 
 - Node.js（脚本为 `.mjs`，需 ESM）
-- 可选：`CortexOS` 的 `check-release-gate-sync.mjs --fix` 用于把真源下发到各仓
 - 可选环境变量：
   - `VERSION_SYNC_OFF=1` — 全跳过
   - `VERSION_SYNC_DRY_RUN=1` — 只报告不改写
 
 ## 常见问题
 
-- **门禁报「台账里找不到对应行」**：插件没登记进分类台账（如 `vite-plugins/README.md` 表格），先按其 README 的登记步骤补一行。
+- **门禁报「台账里找不到对应行」**：插件没登记进分类台账（如 `release-ledger.md` 表格），先按其 README 的登记步骤补一行。
 - **它会不会改了文档站的功能标记**：不会，见「使用说明」的边界说明——只动台账版本列和 SKILL version。
-
-## 相关 Skills
-
-- `cs-pay` — CS 体系里同类的「统一入口 + 底层脚本」形态参考
-- 发布门禁配套：`CortexOS/scripts/release-gate/prepublish-gate.mjs`（产物/CHANGELOG 门禁）、`readme-gate.mjs`（README 首屏门禁）

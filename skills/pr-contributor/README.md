@@ -26,7 +26,7 @@ python3 scripts/delivery.py receipt --repo /path/to/project --base main \
 
 `scripts/install_skill.py` 不只是本仓的安装脚本 —— 它是 webkubor 名下所有技能仓
 安装器的**公开规范源**。其他仓（charmoji / deadcode-reaper / logo-brand-designer /
-release-sync）同步同一份文件；本机总控由 CortexOS 的 `cs skill install` 负责：
+release-sync）同步同一份文件。规范源地址如下：
 
 ```
 https://raw.githubusercontent.com/webkubor/dev-skills/main/skills/pr-contributor/scripts/install_skill.py
@@ -36,9 +36,7 @@ https://raw.githubusercontent.com/webkubor/dev-skills/main/skills/pr-contributor
 复制就会漂移 —— 改了这里忘了同步某个仓，那个仓的安装行为就悄悄变成旧的，
 没有报错、没有告警，只是「某个仓装出来的样子跟别的不一样」。
 
-漂移怎么防：各仓 CI 校验提交时固定的安装器摘要；CortexOS 的
-`node scripts/skill/check-installer-copies.mjs` 跨仓比对规范源，
-修改本文件后运行该检查的 `--fix` 选项分发，再分别提交各仓。
+漂移怎么防：各仓 CI 校验提交时固定的安装器摘要。更新安装器时，同步目标仓的副本与摘要，再运行其 CI。
 
 安装器本身无任何包名硬编码（marker / stage 前缀 / 备份路径都从 skill 名派生），
 所以同一份文件拷到任何技能包里都能正确工作。

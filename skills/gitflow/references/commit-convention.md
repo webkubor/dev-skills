@@ -1,6 +1,5 @@
 # 提交怎么写（小白版）
 
-> 取自本机 CS 真源规则：`commit_convention`、`git-branch-policy`、`git-attribution`。
 > 你不用背这些，Agent 会按这份规范自动写。这里只是让你知道它为什么这么写。
 
 ## 一句话
