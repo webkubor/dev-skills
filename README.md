@@ -1,3 +1,5 @@
+日常 UI 设计从项目 LOGO 和品牌主色开始，以项目 tokens 统一颜色，再由 `gemini-frontend-design` 设计整套页面与交互。
+
 <h1 align="center">✳️ ui-craft</h1>
 
 <p align="center">

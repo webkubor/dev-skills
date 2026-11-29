@@ -1,3 +1,5 @@
+Start with the project logo and brand color, map colors to project tokens, then use `gemini-frontend-design` for the complete interface.
+
 # ui-craft
 
 > UI design skills for AI coding agents: build better-looking components and pages, then inspect the real interface and refine it.

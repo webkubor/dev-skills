@@ -1,3 +1,5 @@
+日常 UI 设计从项目 LOGO 和品牌主色开始，以项目 tokens 统一颜色，再由 `gemini-frontend-design` 设计整套页面与交互。
+
 # ui-design
 
 `ui-design` 是 ui-craft 的唯一入口 skill，指导 AI coding agent 读取项目设计规范、设计或还原页面、实现真实组件，并在浏览器截图中发现和修复视觉问题。

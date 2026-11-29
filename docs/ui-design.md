@@ -1,3 +1,5 @@
+日常 UI 设计从项目 LOGO 和品牌主色开始，以项目 tokens 统一颜色，再由 `gemini-frontend-design` 设计整套页面与交互。
+
 # ui-design 阶段总纲
 
 入口 skill 是 [ui-design](../skills/ui-design/SKILL.md)：先理解任务和项目设计契约，再设计或还原、实现、截图评审、修复与交付。
