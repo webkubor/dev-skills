@@ -1,4 +1,4 @@
-日常 UI 设计从项目 LOGO 和品牌主色开始，以项目 tokens 统一颜色，再由 `gemini-frontend-design` 设计整套页面与交互。
+开放源码项目的 UI 设计使用 `gemini-frontend-design` 统一视觉和交互，使用 `modern-web-guidance` 选择浏览器能力、核对兼容性和降级方式。
 
 # ui-design
 

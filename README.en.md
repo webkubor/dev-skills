@@ -1,4 +1,4 @@
-Start with the project logo and brand color, map colors to project tokens, then use `gemini-frontend-design` for the complete interface.
+Use `gemini-frontend-design` for visual and interaction design and `modern-web-guidance` for web platform implementation and browser support.
 
 # ui-craft
 
