@@ -28,7 +28,7 @@
     {
       "id": "visual-review",
       "prompt": "评审一下这个页面是不是太像 AI 模板了",
-      "expected_output": "使用 ui-review 将抽象审美反馈转换为具体元素、层级/留白/排版/动效问题与整改项；真实截图与设计 tokens 为依据",
+      "expected_output": "使用 gemini-frontend-design 将抽象审美反馈转换为具体元素、层级/留白/排版/动效问题与整改项；真实截图与设计 tokens 为依据",
       "should_trigger": true
     },
     {

@@ -21,6 +21,19 @@
 
 ---
 
+## 整合的上游技能
+
+ui-craft 是个人 UI 工程的 CLI 总入口。前两项是日常基础，其余按任务调用。下表各项均由对应上游维护，本仓不分发其技能副本。 CLI 的 `setup` 会把本地技能复制到消费项目，并接入独立 LOGO 仓库。其余上游通过 Agent 已安装的技能或表中入口使用。
+
+| 技能与上游仓库 | 调用场景 |
+|---|---|
+| [gemini-frontend-design](https://github.com/google-gemini/demolab/tree/main/skills/gemini-frontend-design) | 页面视觉、结构和整页截图评审 |
+| [modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | 浏览器实现、兼容性和降级 |
+| [logo-brand-designer](https://github.com/webkubor/logo-brand-designer) | 设计或重做 LOGO；setup 可按项目克隆 |
+| [browser-harness](https://github.com/browser-use/browser-harness) | 项目允许时提供浏览器驱动与取证 |
+| [landing-page-design](https://github.com/elayadesign/ai-design-skills/tree/main/skills/landing-page-design) | 专门分析落地页受众、转化目标和阻力 |
+| [design-to-motion](https://github.com/elayadesign/ai-design-skills/tree/5e578402da175cdc539c900e4b09ceecfadcb37c/skills/design-to-motion) | 静态稿编排与 MP4/GIF 导出；链接固定到可读取版本 |
+
 ## 入口与取舍
 
 个人 UI 工作统一从 `ui-design` 进入。每项能力只保留一个负责的 skill。效果不好就改或替换，不再使用就连同分发入口一起删除。分工见[流程表](docs/ui-design.md)。
@@ -76,17 +89,13 @@ npx skills add webkubor/ui-craft
 | Skill | 适合处理 |
 |---|---|
 | [ui-design](skills/ui-design/SKILL.md) | **唯一入口**：从项目设计契约、方向和 tokens，到实现与验收 |
-| [ui-review](skills/ui-review/SKILL.md) | 将“页面不好看”拆成可定位、可执行的视觉整改项 |
 | [ui-restore](skills/ui-restore/SKILL.md) | 按 Figma、PRD 或截图还原页面并追踪视觉偏差根因 |
-| [apple-design](skills/apple-design/SKILL.md) | 手势、弹簧动效、空间一致性与 Apple 风格交互细节 |
-| [browser-verify](skills/browser-verify/SKILL.md) | 真实浏览器截图、状态与视口验证 |
+| [apple-design](skills/apple-design/SKILL.md) | 自定义拖拽松手后的速度交接与中途接管 |
 | [frontend-e2e](skills/frontend-e2e/SKILL.md) | 页面结构、字段与交互的浏览器验收 |
-| [landing-page-design](skills/landing-page-design/SKILL.md) | 落地页结构、转化文案与页面策略 |
-| [design-to-motion](skills/design-to-motion/SKILL.md) | 将静态设计稿转为可展示的动效页面 |
 
 ## 真实评审，不把检查工具当审美
 
-真实页面好不好看，最终要在页面上检查。`ui-review` 要求固定页面状态、视口与主题，查看真实截图，把问题对应到具体组件和设计规则；修改后再次采集相同条件下的页面进行复查。仓库的 CLI 可以辅助核对记录、色彩配对与 computed style 分布，但不会自动替 Agent 设计页面、判断截图审美，也不会把通过检查说成“页面就好看了”。
+真实页面好不好看，最终要在页面上检查。使用 `gemini-frontend-design` 时，固定页面状态、视口与主题，查看真实截图，把问题对应到具体组件和设计规则；修改后再次采集相同条件下的页面进行复查。仓库的 CLI 可以辅助核对记录、色彩配对与 computed style 分布，但不会自动替 Agent 设计页面、判断截图审美，也不会把通过检查说成“页面就好看了”。
 
 ## 可选 CLI：检查与评审证据
 

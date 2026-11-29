@@ -6,9 +6,9 @@ import {
 } from '../src/setup.js'
 
 test('selectSkills 只装缺失的 skill，已存在的跳过不覆盖', () => {
-  const r = selectSkills(['apple-design', 'ui-review', 'ui-restore'], ['ui-review'])
+  const r = selectSkills(['apple-design', 'frontend-e2e', 'ui-restore'], ['frontend-e2e'])
   assert.deepEqual(r.toInstall, ['apple-design', 'ui-restore'])
-  assert.deepEqual(r.skipped, ['ui-review'])
+  assert.deepEqual(r.skipped, ['frontend-e2e'])
   assert.deepEqual(selectSkills([], ['x']).toInstall, [])
 })
 

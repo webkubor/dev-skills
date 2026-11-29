@@ -5,10 +5,10 @@ description: 项目 UI 设计入口。开放源码项目的 UI 设计使用 `gem
 
 # 项目 UI 设计
 
-1. **先看 LOGO。** 找到项目实际使用的标志和对应品牌规范。已有正式主色就沿用；标志为单色或有多个颜色时，先查品牌定义。个人站可用头像作标识，主题色可独立依据内容和作者的参考来定。
+1. **先看 LOGO。** 新建或重做标志时调用独立的 `logo-brand-designer`。找到项目实际使用的标志和对应品牌规范。已有正式主色就沿用；标志为单色或有多个颜色时，先查品牌定义。个人站可用头像作标识，主题色可独立依据内容和作者的参考来定。
 2. **把主题色落到项目 tokens。** 从品牌主色建立色阶，为背景、文字、主操作、选中和焦点分配用途，补齐中性色与成功、警告、错误色。检查实际前景与背景组合的对比度，复用已有 token 名称。
 3. **整套设计一起定。** 加载已安装的 `gemini-frontend-design`，以用户参考和前两步确定的品牌为输入。缺少本地技能时读取[上游 SKILL.md](https://raw.githubusercontent.com/google-gemini/demolab/main/skills/gemini-frontend-design/SKILL.md)。先定所有页面共用的字体层级、间距、材质、控件状态和动效，再用真实内容贯通一条跨页路径。在桌面和手机上点过这条路径，确认整套方向后推广到其余页面。
 
 4. **用 modern-web-guidance 做实现决策。** 按[上游安装说明](https://github.com/GoogleChrome/modern-web-guidance)运行 `npx modern-web-guidance@latest install`。涉及 CSS、动画或浏览器 API 时，按功能用英文查询并读取相关指南，核对目标设备支持和回退，然后在实际页面验证。
 
-个人 UI 任务统一从这里进入。按[职责表](../../docs/ui-design.md)选择专项工具；同一职责只调用一个 skill。
+个人 UI 任务统一从这里进入。按[本地职责表](https://github.com/webkubor/ui-craft/blob/main/docs/ui-design.md)和[上游清单](https://github.com/webkubor/ui-craft/blob/main/README.md#整合的上游技能)选择专项工具；同一职责只调用一个 skill。

@@ -6,6 +6,19 @@ Use `gemini-frontend-design` for visual and interaction design and `modern-web-g
 
 [中文主说明](README.md) · [Main skill](skills/ui-design/SKILL.md) · [Changelog](CHANGELOG.md)
 
+## Integrated upstream skills
+
+The CLI coordinates independent skills. The first two are the foundation; load the others for their specific task. Upstream skill files are maintained externally. The setup command copies local skills into the consuming project and can clone the independent logo repository. Use the other upstream skills through the agent installation or the linked entry points.
+
+| Skill and upstream repository | Responsibility |
+|---|---|
+| [gemini-frontend-design](https://github.com/google-gemini/demolab/tree/main/skills/gemini-frontend-design) | Page design and visual critique |
+| [modern-web-guidance](https://github.com/GoogleChrome/modern-web-guidance) | Web platform implementation and compatibility |
+| [logo-brand-designer](https://github.com/webkubor/logo-brand-designer) | Logo commissions; setup can clone it into the consuming project |
+| [browser-harness](https://github.com/browser-use/browser-harness) | Browser control and evidence where the project permits it |
+| [landing-page-design](https://github.com/elayadesign/ai-design-skills/tree/main/skills/landing-page-design) | Conversion strategy and audience objections |
+| [design-to-motion](https://github.com/elayadesign/ai-design-skills/tree/5e578402da175cdc539c900e4b09ceecfadcb37c/skills/design-to-motion) | Motion choreography and MP4/GIF export; pinned readable version |
+
 ## Curating the workflow
 
 Route personal UI work through `ui-design`. Each distinct job has one owner. Improve or replace a weak skill in place, removing retired files, routes and installation instructions in the same change. See the [role map](docs/ui-design.md).
@@ -45,13 +58,9 @@ When a project already has a design contract, the skill follows it. If the user 
 | Skill | Use it for |
 |---|---|
 | [ui-design](skills/ui-design/SKILL.md) | **Single entry point**: project design contract, direction, tokens, implementation and acceptance |
-| [ui-review](skills/ui-review/SKILL.md) | Turn subjective visual feedback into specific, actionable fixes |
 | [ui-restore](skills/ui-restore/SKILL.md) | Rebuild from Figma, product requirements or screenshots and trace visual differences |
-| [apple-design](skills/apple-design/SKILL.md) | Gesture-driven UI, motion, spatial consistency and tactile feedback |
-| [browser-verify](skills/browser-verify/SKILL.md) | Real-browser screenshots, viewports and states |
+| [apple-design](skills/apple-design/SKILL.md) | Release velocity, projected snap targets and interrupted gestures |
 | [frontend-e2e](skills/frontend-e2e/SKILL.md) | Browser acceptance for page structure, fields and interactions |
-| [landing-page-design](skills/landing-page-design/SKILL.md) | Landing-page structure, conversion content and strategy |
-| [design-to-motion](skills/design-to-motion/SKILL.md) | Turn static designs into showcase motion |
 
 ## GEO and machine-readable overview
 

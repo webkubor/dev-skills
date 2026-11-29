@@ -85,6 +85,4 @@ borderRadius / 位置矩形 / 是否越界 / 全部 attributes / 同页 `[role=d
 
 ## 相关方法
 
-- [browser-verify](../browser-verify/SKILL.md)：截图与环境排障。
-- [ui-review](../ui-review/SKILL.md)：视觉假设和证据评审。
 - [ui-restore](../ui-restore/SKILL.md)：参考对齐与样式根因。

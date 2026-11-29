@@ -2,17 +2,15 @@
 
 所有个人项目的 UI 任务从 [ui-design](../skills/ui-design/SKILL.md) 开始。视觉和交互设计用 `gemini-frontend-design`，浏览器能力与兼容策略用 `modern-web-guidance`。每个项目先确定风格，再沿真实任务路径验收。采用的标识、色系、材质、内容层级和动效记在该项目的 DESIGN.md。
 
-## 专项分工
+外部任务按 [README 上游清单](../README.md#整合的上游技能)选择。新建品牌或重做 LOGO 交给 logo-brand-designer；已有标识的项目直接读取资产。日常视觉评审在 Gemini 设计流程内完成，项目要求的截图和浏览器工具优先。
+
+## 本仓专项分工
 
 | 用户要完成的事 | 唯一负责的 skill |
 |---|---|
-| 组织落地页的转化路径与文案 | landing-page-design |
 | 根据现有稿件或网站还原页面 | ui-restore |
-| 设计可中断的手势和触控反馈 | apple-design |
-| 将既有画面编排成动效演示 | design-to-motion |
-| 诊断视觉层级、排版和对比度 | ui-review |
+| 自定义拖拽的速度交接、落点预测与中途接管 | apple-design |
 | 验证跨页任务、字段与状态 | frontend-e2e |
-| 排查白屏、浏览器驱动或截图异常 | browser-verify |
 
 ## 维护这个入口
 
