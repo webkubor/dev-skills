@@ -6,6 +6,10 @@ Use `gemini-frontend-design` for visual and interaction design and `modern-web-g
 
 [中文主说明](README.md) · [Main skill](skills/ui-design/SKILL.md) · [Changelog](CHANGELOG.md)
 
+## Curating the workflow
+
+Route personal UI work through `ui-design`. Each distinct job has one owner. Improve or replace a weak skill in place, removing retired files, routes and installation instructions in the same change. See the [role map](docs/ui-design.md).
+
 ## Agent-generated pages look ugly?
 
 <p align="center"><img src="assets/ui-craft-workflow.svg" alt="UI Craft workflow: understand, design, build, inspect the real page, and refine" width="100%"></p>
@@ -43,12 +47,10 @@ When a project already has a design contract, the skill follows it. If the user 
 | [ui-design](skills/ui-design/SKILL.md) | **Single entry point**: project design contract, direction, tokens, implementation and acceptance |
 | [ui-review](skills/ui-review/SKILL.md) | Turn subjective visual feedback into specific, actionable fixes |
 | [ui-restore](skills/ui-restore/SKILL.md) | Rebuild from Figma, product requirements or screenshots and trace visual differences |
-| [award-creative-ui](skills/award-creative-ui/SKILL.md) | Creative sites, digital experiences and high-craft interactions |
 | [apple-design](skills/apple-design/SKILL.md) | Gesture-driven UI, motion, spatial consistency and tactile feedback |
 | [browser-verify](skills/browser-verify/SKILL.md) | Real-browser screenshots, viewports and states |
 | [frontend-e2e](skills/frontend-e2e/SKILL.md) | Browser acceptance for page structure, fields and interactions |
 | [landing-page-design](skills/landing-page-design/SKILL.md) | Landing-page structure, conversion content and strategy |
-| [clone-website](skills/clone-website/SKILL.md) | Analyze and rebuild a reference site's structure and visuals |
 | [design-to-motion](skills/design-to-motion/SKILL.md) | Turn static designs into showcase motion |
 
 ## GEO and machine-readable overview

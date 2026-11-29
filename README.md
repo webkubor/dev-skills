@@ -21,6 +21,10 @@
 
 ---
 
+## 入口与取舍
+
+个人 UI 工作统一从 `ui-design` 进入。每项能力只保留一个负责的 skill。效果不好就改或替换，不再使用就连同分发入口一起删除。分工见[流程表](docs/ui-design.md)。
+
 ## Agent 写的 UI 太丑？从这里开始
 
 `ui-craft` 是一套给 AI coding agent 使用的 UI 设计与实现 skills。它要求 Agent 在写页面之前先理解项目已有的视觉语言；如果项目还没有设计依据，就先定方向并建立 DESIGN.md 与设计 tokens。实现之后，通过真实页面截图评审找出层级、排版、密度、状态与交互问题，再按具体问题修改。
@@ -74,12 +78,10 @@ npx skills add webkubor/ui-craft
 | [ui-design](skills/ui-design/SKILL.md) | **唯一入口**：从项目设计契约、方向和 tokens，到实现与验收 |
 | [ui-review](skills/ui-review/SKILL.md) | 将“页面不好看”拆成可定位、可执行的视觉整改项 |
 | [ui-restore](skills/ui-restore/SKILL.md) | 按 Figma、PRD 或截图还原页面并追踪视觉偏差根因 |
-| [award-creative-ui](skills/award-creative-ui/SKILL.md) | 创意官网、数字体验与高完成度交互的实现和质量门槛 |
 | [apple-design](skills/apple-design/SKILL.md) | 手势、弹簧动效、空间一致性与 Apple 风格交互细节 |
 | [browser-verify](skills/browser-verify/SKILL.md) | 真实浏览器截图、状态与视口验证 |
 | [frontend-e2e](skills/frontend-e2e/SKILL.md) | 页面结构、字段与交互的浏览器验收 |
 | [landing-page-design](skills/landing-page-design/SKILL.md) | 落地页结构、转化文案与页面策略 |
-| [clone-website](skills/clone-website/SKILL.md) | 参考网站结构、内容和视觉的拆解与重建 |
 | [design-to-motion](skills/design-to-motion/SKILL.md) | 将静态设计稿转为可展示的动效页面 |
 
 ## 真实评审，不把检查工具当审美

@@ -11,4 +11,4 @@ description: 项目 UI 设计入口。开放源码项目的 UI 设计使用 `gem
 
 4. **用 modern-web-guidance 做实现决策。** 按[上游安装说明](https://github.com/GoogleChrome/modern-web-guidance)运行 `npx modern-web-guidance@latest install`。涉及 CSS、动画或浏览器 API 时，按功能用英文查询并读取相关指南，核对目标设备支持和回退，然后在实际页面验证。
 
-按需使用本仓的对稿、浏览器验收和对比度工具。
+个人 UI 任务统一从这里进入。按[职责表](../../docs/ui-design.md)选择专项工具；同一职责只调用一个 skill。

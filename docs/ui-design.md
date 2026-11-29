@@ -1,42 +1,19 @@
-开放源码项目的 UI 设计使用 `gemini-frontend-design` 统一视觉和交互，使用 `modern-web-guidance` 选择浏览器能力、核对兼容性和降级方式。
+# 个人 UI 工作入口
 
-# ui-design 阶段总纲
+所有个人项目的 UI 任务从 [ui-design](../skills/ui-design/SKILL.md) 开始。视觉和交互设计用 `gemini-frontend-design`，浏览器能力与兼容策略用 `modern-web-guidance`。每个项目先确定风格，再沿真实任务路径验收。采用的标识、色系、材质、内容层级和动效记在该项目的 DESIGN.md。
 
-入口 skill 是 [ui-design](../skills/ui-design/SKILL.md)：先理解任务和项目设计契约，再设计或还原、实现、截图评审、修复与交付。
+## 专项分工
 
-本仓是通用 UI 方法的唯一真源：Flow 组织阶段，skills 提供按需方法，CLI 提供可选检查与评审记录验证。项目与 Agent harness 可发现或引用这里，不维护第二份规范。
+| 用户要完成的事 | 唯一负责的 skill |
+|---|---|
+| 组织落地页的转化路径与文案 | landing-page-design |
+| 根据现有稿件或网站还原页面 | ui-restore |
+| 设计可中断的手势和触控反馈 | apple-design |
+| 将既有画面编排成动效演示 | design-to-motion |
+| 诊断视觉层级、排版和对比度 | ui-review |
+| 验证跨页任务、字段与状态 | frontend-e2e |
+| 排查白屏、浏览器驱动或截图异常 | browser-verify |
 
-项目资产优先：开工读取项目 AGENTS、PRD、设计稿、DESIGN、组件/token、支持设备和发布约定。品牌配色、固定风格、域名、账号、页面结构属于项目，不得提升成通用默认。
+## 维护这个入口
 
-日常改动只加载主入口，用现有工具完成一次验收。下表用于定位专项资料，每个阶段均可复用同一次测试或观察记录。
-
-## 阶段与方法
-
-| 阶段 | 输入与动作 | 按需 skill | 退出证据 |
-|---|---|---|---|
-| 1. 定义任务 | 确认目标、参考来源、现状版本、成功条件和修改边界 | 项目规范；[评审标准](frontend-review-standard.md) | 设计契约；区分新设计、还原、缺陷修复 |
-| 2. 设计或还原 | 遵循已有设计契约；新设计先确定受众、任务、层级、差异化和内容结构 | [landing-page-design](../skills/landing-page-design/SKILL.md)、[ui-restore](../skills/ui-restore/SKILL.md)、[clone-website](../skills/clone-website/SKILL.md) | 组件/布局方案、来源和不可测缺口 |
-| 3. 实现 | 复用项目组件/token，状态和交互与视觉一起实现 | [apple-design](../skills/apple-design/SKILL.md)、[design-to-motion](../skills/design-to-motion/SKILL.md)、[award-creative-ui](../skills/award-creative-ui/SKILL.md) | 可运行实现、局部检查、影响面 |
-| 4. 比对与修复 | 同条件截图、实测样式、追踪来源、修根因、复测 | [ui-restore](../skills/ui-restore/SKILL.md)、[ui-review](../skills/ui-review/SKILL.md) | 观察→原因→改法→前后证据；无未关闭关键差异 |
-| 5. 验收 | 按声明矩阵运行真实交互、状态、临界宽度 | [frontend-e2e](../skills/frontend-e2e/SKILL.md)、[browser-verify](../skills/browser-verify/SKILL.md) | PASS/HOLD/未验证及截图、交互和版本证据 |
-| 6. 交付 | 按项目分支/测试/部署规则交付，检查真实目标环境 | 项目的交付技能或规则 | 测试结果、部署版本、复测、残余项 |
-
-## 路由原则
-
-- 设计稿/Figma/PRD 原图/截图还原及样式缺陷 → `ui-restore`；参考是可交互整站 → `clone-website`。两者不额外创建设计风格。
-- 从零构思或明确重设计 → `ui-design`。用户已授权完成时，记录依据后选择方向并继续；只有关键品牌或产品方向无法推断时才请求决策。`landing-page-design` 等作为素材库，其风格菜单不是强制皮肤。
-- 判断视觉是否服务产品 → `ui-review`；判字段/路由/交互是否符合契约 → `frontend-e2e`。按任务组合，无须强制加载所有 skills。
-- `ui-design` 可按需调度 **impeccable** 作执行器；它不作为并行入口。
-- `apple-design` 与 `award-creative-ui` 提供可选方法，不意味着所有项目套用对应外观。
-- 测量分布是观察，不是跨产品审美及格线。阈值、矩阵、复测与结论遵循[评审标准](frontend-review-standard.md)。
-- 已授权的修复持续到交付终态。仅遇到真实缺失信息、权限或不可替代的产品决策时说明具体阻塞；状态询问不取消正在执行的任务。
-
-## 项目资产归属
-
-每个项目维护自己的 DESIGN.md / tokens 及素材目录（模板见 [templates/DESIGN.md](../skills/ui-design/templates/DESIGN.md)）。全局 skill 只说明如何发现、测量、还原和验证；不携带业务域名、登录方式、品牌色、指定组件库或固定页面模板。部署命令和环境映射从项目读取。
-
-## 工具与安装
-
-CLI 的 `check`、`measure`、`review` 分工见 [README](../README.md) 与[评审 CLI](review-cli.md)。浏览器选择遵循当前运行环境提供的能力；截图后实际打开检查。工具不可用时标记缺口，不能拿 HTTP 200 或本地通过替代目标环境验收。
-
-安装 skills 使用兼容 Agent Skills 的安装器（例如 `npx skills add webkubor/ui-craft`）；安装副本不是真源，修改回本仓。Flow、规范与 skills 同步演进。
+每项能力只指定一个负责人。改动先说明用户需要完成什么，再检查上表已有的职责。效果差就改当前 skill；替代方案更好时，在同一变更中切换入口、移除旧 skill 和安装说明，复跑原任务。确认不用的功能直接下架，历史版本由 Git 保存。只有现有职责都无法覆盖的真实任务才增设位置。

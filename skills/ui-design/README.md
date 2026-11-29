@@ -8,7 +8,6 @@
 - **自主推进**：用户授权实现时，记录合理假设后选择方向并继续；只有关键品牌或产品选择无法推断时才请求决策。
 - **先规划再实现**：明确页面任务、信息层级、差异化与适用时的 GEO 内容结构；组件的状态和响应式也是设计的一部分。
 - **真实页面复查**：固定页面状态与视口，查看截图，按具体元素和根因修复后复查。CLI 色彩检查和样式采样是辅助项，不是审美评分。
-- **执行器可选**：方向明确后可调用 [Impeccable](references/impeccable.md) 做 polish / audit / detect；它不是入口。
 
 ## 目录
 
@@ -22,7 +21,6 @@
 | [references/engineering.md](references/engineering.md) | 项目无关的工程接线原则 |
 | [references/observability.md](references/observability.md) | 可观测能力的发现与选择 |
 | [references/maintainability.md](references/maintainability.md) | DESIGN.md 与 tokens 的维护 |
-| [references/impeccable.md](references/impeccable.md) | Impeccable 执行器接入细则 |
 | [references/decision-visualization.md](references/decision-visualization.md) | 需要用户决策时的预览与交接参考 |
 
 六阶段总纲见 [docs/ui-design.md](../../docs/ui-design.md)。

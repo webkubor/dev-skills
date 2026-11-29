@@ -109,7 +109,6 @@ ui-craft measure <url> --json               # 出 JSON，需要自己算的时�
 
 ## 与其它 skill 的关系
 
-- [award-creative-ui](../award-creative-ui/SKILL.md)：创意叙事、触控等价与迭代。
 - [landing-page-design](../landing-page-design/SKILL.md)：营销结构与可选风格方案。
 - [design-to-motion](../design-to-motion/SKILL.md)：展示动效与导出。
 - [frontend-e2e](../frontend-e2e/SKILL.md)：结构和交互验收。

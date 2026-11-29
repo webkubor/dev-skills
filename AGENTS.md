@@ -1,5 +1,9 @@
 # AGENTS.md — ui-craft project guide
 
+## Curating the workflow
+
+Route personal UI work through `ui-design`. Each distinct job has one owner. Improve or replace a weak skill in place, removing retired files, routes and installation instructions in the same change. See the [role map](docs/ui-design.md).
+
 ## What this repository is
 
 `ui-craft` is a set of UI design skills for AI coding agents. Its main entry is `skills/ui-design/SKILL.md`, supported by focused design, implementation and review skills. A separate optional CLI provides color-pair checks, computed-style sampling, Vite setup and review-record validation.
