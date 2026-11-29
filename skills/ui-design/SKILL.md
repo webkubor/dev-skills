@@ -11,6 +11,10 @@ description: 项目 UI 设计入口。开放源码项目的 UI 设计使用 `gem
 
 4. **用 modern-web-guidance 做实现决策。** 按[上游安装说明](https://github.com/GoogleChrome/modern-web-guidance)运行 `npx modern-web-guidance@latest install`。涉及 CSS、动画或浏览器 API 时，按功能用英文查询并读取相关指南，核对目标设备支持和回退，然后在实际页面验证。
 
+**owner 的个人交互偏好**：涉及选中态（胶囊/滑块）、卡片悬停光效、强调边框流光、原位展开、底部图标停靠栏这几类交互时，先读 [owner-motion-preferences](references/owner-motion-preferences.md)。它写明每套交互「该是什么感觉 + 验收什么」。
+
+它是 **owner 的偏好基线，不是全局标准**：项目自己的 DESIGN.md + tokens 永远优先；owner 明说了「苹果风从来不是标准」——任何设计流派（HIG / Material / 潮流风格）都只是**可选参考源**，不因为「某家这么做」就采用。偏好只在「项目没反对且该交互确实出现」时启用。
+
 个人 UI 任务统一从这里进入。按[本地职责表](https://github.com/webkubor/ui-craft/blob/main/docs/ui-design.md)和[上游清单](https://github.com/webkubor/ui-craft/blob/main/README.md#整合的上游技能)选择专项工具；同一职责只调用一个 skill。
 
 交付时分别检查[样式与阶段截图](https://github.com/webkubor/ui-craft/blob/main/docs/frontend-review-standard.md)和[工程交付项](https://github.com/webkubor/ui-craft/blob/main/docs/frontend-engineering-methods.md)，按仓库可见性选择开源质检。
