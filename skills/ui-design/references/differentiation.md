@@ -7,7 +7,6 @@
 在扫描竞品或拟定配色之前，先检查项目是否已有 logo / brand-mark（如 `brand-mark.svg`、`logo.svg`、`public/logo*`、`src/assets/*mark*`）：
 
 - **已有 logo / brand-mark**：**整站色彩系统必须从 logo 推导，不得另起色系**（主色、品牌渐变、强调色与中性底倾向均须贴合标识色系）。
-  - 例：`cs-ui-web` 从 `brand-mark.svg` 取框架靛紫 `#4F46E5 → #7C3AED`、破局青→天蓝 `#5EEAD4 → #22D3EE`；
   - 例：`blog` 从 `logo.svg` 取 graphite `#121416`、teal `#20c4b6` / `#4fe0d2`、orange `#ff8a3d`。
 - **没有 logo / brand-mark**：才走 Step 1 竞品扫描与方向推导来确立色彩系统（或先确立标识再导色）。
 - 色彩来源（logo 文件路径与提取色值，或"无 logo，从方向推导"）须如实写入 `DESIGN.md`。

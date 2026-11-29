@@ -114,9 +114,7 @@ export async function measure(url, opts = {}) {
     ? await measureWithEgo(url, opts)
     : await measureWithPlaywright(url, opts)
 
-  // 导航失败时浏览器停在错误页，而错误页**有**可见元素，下面的 visible 兜底抓不到，
-  // 于是量出一份错误页的指标被当成页面指标（2026-09-03 踩过：终端 curl 200、
-  // ego-browser 手开能渲染，cs ui 却出 chrome-error 的数）。按最终 URL 判死。
+  // 错误页也含有可见元素，先核对最终 URL，再采纳页面指标。
   if (navigationFailed(data.url)) {
     throw new Error(
       `页面没打开成功，浏览器停在 ${data.url}——量到的是错误页不是你的页面。\n` +

@@ -60,19 +60,19 @@ catch (e) { found = false; }
 const data = await page.evaluate((sel) => {
   const el = document.querySelector(sel);
   if (!el) return { error: 'selector not found', url: location.href, bodyText: document.body.innerText.slice(0, 300) };
-  const cs = getComputedStyle(el);
+  const computedStyle = getComputedStyle(el);
   const r = el.getBoundingClientRect();
   const out = {
     url: location.href,
     selector: sel,
     className: el.className,
     text: el.innerText.replace(/\\s+/g, ' ').trim().slice(0, 200),
-    height: cs.height, width: cs.width,
-    fontSize: cs.fontSize, fontWeight: cs.fontWeight,
-    fontVariantNumeric: cs.fontVariantNumeric,
-    lineHeight: cs.lineHeight,
-    color: cs.color, backgroundColor: cs.backgroundColor,
-    borderRadius: cs.borderRadius,
+    height: computedStyle.height, width: computedStyle.width,
+    fontSize: computedStyle.fontSize, fontWeight: computedStyle.fontWeight,
+    fontVariantNumeric: computedStyle.fontVariantNumeric,
+    lineHeight: computedStyle.lineHeight,
+    color: computedStyle.color, backgroundColor: computedStyle.backgroundColor,
+    borderRadius: computedStyle.borderRadius,
     rect: { top: Math.round(r.top), bottom: Math.round(r.bottom), left: Math.round(r.left), right: Math.round(r.right) },
     viewport: { w: window.innerWidth, h: window.innerHeight },
     overflowsLeft: r.left < 0,

@@ -3,7 +3,6 @@ name: frontend-e2e
 version: 0.1.0
 description: "需要跨页面或逐字段的验收矩阵时调用。日常交互在 ui-design 内复用项目测试。"
 license: MIT
-author: cortexos
 category: software-development
 platforms: [macos, linux]
 metadata:

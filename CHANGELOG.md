@@ -12,7 +12,7 @@
 
 - **以 UI 设计与实现 skills 为产品入口**：围绕 Agent 生成页面和组件的实际痛点重写中英文 README，说明设计契约、tokens、真实截图评审和修改流程，并列出适用 skills。
 - **中文优先的 GEO 内容**：README 回答“Agent 写的页面很丑怎么办”等常见问题，补充边界和可引用定义；`llms.txt` 提供中英机器可读摘要。
-- **跨环境可用的 `ui-design` 工作流**：去掉主流程对 CS 私有工具的依赖。用户授权自主完成时记录设计假设并继续；仅重大且无法推断的产品/品牌选择请求决策。主入口技能版本提升至 2.1.0，并增加 7 个触发/行为回归评测用例。
+- **跨环境可用的 `ui-design` 工作流**：主流程支持使用项目已有的浏览器和沟通渠道。用户授权自主完成时记录设计假设并继续；仅重大且无法推断的产品/品牌选择请求决策。主入口技能版本提升至 2.1.0，并增加 7 个触发/行为回归评测用例。
 - **ui-craft CLI 主命令**：新增 `ui-craft` executable，保留 `ui-craft` 和 `frontend-ui-craft` 命令兼容别名；setup 使用新 GitHub 地址并注入新命令脚本。
 - **可选 CLI 说明**：新增 [CLI 参考](docs/contrast-cli.md)，明确工具能检查什么、不能替代什么。
 
@@ -33,8 +33,8 @@
 ### Added
 
 - **`ui-design` 新增决策可视化、logo 导色与严格换名测试三条规则**（2026-11-11，owner 拍板）：
-  - **决策可视化**（`skills/ui-design/references/decision-visualization.md`）：任何需 owner 拍板的 UI 变更，须先在 owner Mac 用 ego-lite（`ego-browser` `taskSpace` + `handOff()`）打开真实预览并截图，同时通过 `cs decision create` 在 `cs-ui-web` 决策收件箱产出带图决策卡（`decisions.images` 生产库迁移待 owner 授权，可用前用 `--detail` 图片 URL 链接降级）；含谁在何时做、截图存放与失败降级矩阵。
-  - **颜色来自 logo**（`skills/ui-design/references/differentiation.md`、`SKILL.md`、`templates/DESIGN.md`）：项目已有 logo / brand-mark 时整站色彩必须从 logo 推导，不得另起色系（含 `cs-ui-web` `brand-mark.svg` 与 `blog` `logo.svg` 例证）；无 logo 时才走竞品/方向推导。
+  - **决策可视化**：对需要选择的设计方向，提供真实预览与截图，并在项目使用的沟通渠道记录决定。
+  - **颜色来自 logo**（`skills/ui-design/references/differentiation.md`、`SKILL.md`、`templates/DESIGN.md`）：项目已有 logo / brand-mark 时整站色彩必须从 logo 推导，不得另起色系；无 logo 时才走竞品/方向推导。
   - **换名测试收紧与失败处置**（`skills/ui-design/references/differentiation.md`、`SKILL.md`、`templates/DESIGN.md`）：至少在配色结构、版式、密度/信息结构三轴中两轴不同才通过，一轴即未通过；不通过必须诚实写「未通过」并写清代价，严禁掩盖或编写必然通过的假断言。
 - **`ui-design` 接入 impeccable 作为执行器**（`skills/ui-design/references/impeccable.md`）：新增 Step 0b「存量反推」——项目已有代码但缺 DESIGN.md 时，先用 impeccable `extract` 抽 tokens 与组件模式 → 出初稿 → owner 确认 → 按 `templates/DESIGN.md` 落盘；新项目仍走 Step 1 定方向（差异化 + GEO）。命令 → 环节对照表（shape/init/extract/document/audit/critique/polish/harden/typeset/colorize/layout/adapt/optimize/detect）写明何时用、产出是什么、谁是真源；含 impeccable 4 种 mode（Persuade/Operate/Read/Experience）如何决定风格力度，以及「The brief wins」「Refinement preserves; Redesign replaces」两条底线。明确触发优先级：做 UI 先加载 `ui-design`，impeccable 由它按需调度，避免两个 skill 抢入口；impeccable 产出的 DESIGN.md 只是草稿，owner 确认后按 ui-design 模板落盘（唯一真源纪律不变）。Step 4 验收新增「反模式」底线并写清 `impeccable detect`（结构反模式扫描）与 `ui-craft check`（色彩配对与计量）互补不重复，两者都跑。
 - **`frontend-flow` 重建为 `ui-design` 2.0.0**（`skills/ui-design/`；`docs/frontend-flow.md` → `docs/ui-design.md`）：UI 设计与前端页面唯一入口，交付工程化、可观测、可维护的网站。Step 0 硬性前置先找项目 DESIGN.md / tokens，有则服从、不重选风格；没有则 Step 1 定方向（竞品扫描、可记忆点、换名测试、AI 模板味一票否决、GEO 内容结构、2–3 个带取舍候选由 owner 拍板）→ Step 2 落盘 DESIGN.md + tokens → Step 2.5 工程接线（`ui-craft setup`）→ Step 3 只用 tokens 实现 → Step 4 按项目 DESIGN.md + 质量底线验收；存量项目走补齐缺口模式。附 `templates/DESIGN.md`、`templates/tokens.css` 与 `references/`（differentiation / geo / engineering / observability / maintainability）。其余 skills 的入口链接改为相对路径 `../ui-design/SKILL.md`。
@@ -54,9 +54,9 @@
 
 ### 🚀 重大进化：从单一配色护栏演进为「前端视觉全栈守卫」
 
-承接 owner 2026-10-25 定调：收口对内前端工程与规范体系，CS 系统不再单独维护 UI 细节：
+2026-10-25 整合前端工程与评审规范。
 - **项目与包定位升级为 `frontend-ui-craft`**：双别名兼容（支持 `frontend-ui-craft` 与 `ui-craft` 双命令行调用）。
-- **沉淀前端工程视觉评审与交互自适应规范标准（SSOT）**：新增 `docs/frontend-review-standard.md`，承接原 CS 系统的核心视觉资产：
+- **沉淀前端工程视觉评审与交互自适应规范标准（SSOT）**：新增 `docs/frontend-review-standard.md`，包含以下评审方法：
   - 视觉计量标准（computed style 采样分布，供情境化评审参考）；
   - 多视口响应式评审协议（四阶视口示例：390x844 / 768x1024 / 1280x800 / 1600x900，由评审者另行采集检查）；
   - 盒模型排版与组件三硬铁律（主标题特权律 Anti-Squeeze、全局浮层避让律 Anti-Occlusion、交互端到端真实闭环）；

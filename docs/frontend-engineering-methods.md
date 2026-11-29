@@ -1,6 +1,6 @@
 # 前端工程通用方法
 
-生效入口：[ui-design 阶段总纲](ui-design.md)；判定真源：[评审标准](frontend-review-standard.md)。本页从旧 CS 前端约定提取通用方法，去掉固定风格、品牌、域名、供应商命令与无法跨项目成立的硬阈值。
+生效入口：[ui-design 阶段总纲](ui-design.md)；判定真源：[评审标准](frontend-review-standard.md)。具体风格、品牌、部署命令与性能预算由使用项目定义。
 
 ## 组件与主题
 
@@ -37,7 +37,3 @@
 | 产物大小 | 网站从生产构建记录入口 JS/CSS 和主要分块的原始及压缩大小；包用 `npm pack --dry-run --json` 记录压缩包、解包大小和文件清单。用同口径基线或项目预算比较，标出增量来源。第一次测量记为基线。 |
 | 发布记录 | 对照本次交付范围、package.json 版本、远端标签、CHANGELOG 版本条目及平台 Release 正文。GitHub 可用 `gh release view TAG` 核实；普通开发改动记入项目的待发布区。分别记录缺项、项目的分发方式以及是否实际发布。 |
 | 开源项目质检 | 对公开仓调用 [Scorecard 的 project-maturity-audit](https://github.com/supercli-site/scorecard/tree/main/skills/project-maturity-audit)，关联其检查结果。使用配套 CLI 时运行 `scorecard OWNER/REPO --type github --fresh`。复用已有证据，不另抄一份质检规则。 |
-
-## 参考来源
-
-旧 CS `frontend_conventions` 与 `ui-design-references` 中的组件复用、路由核查、运行时证据及状态完整性方法已在这里收敛；项目事故和品牌映射继续由项目维护。历史标杆如 Stripe、Linear、Vercel 可以启发具体问题的方案，但不产生跨产品字体/配色/动效门槛。
