@@ -33,6 +33,7 @@ ui-craft 是个人 UI 工程的 CLI 总入口。前两项是日常基础，其�
 | [browser-harness](https://github.com/browser-use/browser-harness) | 项目允许时提供浏览器驱动与取证 |
 | [landing-page-design](https://github.com/elayadesign/ai-design-skills/tree/main/skills/landing-page-design) | 专门分析落地页受众、转化目标和阻力 |
 | [design-to-motion](https://github.com/elayadesign/ai-design-skills/tree/5e578402da175cdc539c900e4b09ceecfadcb37c/skills/design-to-motion) | 静态稿编排与 MP4/GIF 导出；链接固定到可读取版本 |
+| [project-maturity-audit](https://github.com/supercli-site/scorecard/tree/main/skills/project-maturity-audit) | 公开项目成熟度与发布资料质检 |
 
 ## 入口与取舍
 

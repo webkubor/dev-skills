@@ -2,6 +2,10 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [1.0.1] - 2026-11-11
+
+- CLI 统一使用 `ui-craft` 命令。仍调用 `frontend-ui-craft` 的脚本需更新命令名。
+
 ## [1.0.0] - 2026-11-11
 
 ### Added
@@ -23,6 +27,8 @@
 - 现有脚本可继续调用 `ui-craft` 或 `frontend-ui-craft`；新配置建议改用 `ui-craft` / `ui-craft:check`。
 
 ## [Unreleased]
+
+- UI 验收分别记录样式偏差与阶段截图；交付流程增加包体积、构建变量、脚本、发布记录和公开仓 Scorecard 质检。
 
 ### Added
 

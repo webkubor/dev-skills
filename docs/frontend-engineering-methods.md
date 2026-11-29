@@ -28,6 +28,16 @@
 
 按 [ui-restore](../skills/ui-restore/SKILL.md) 采集参考/前后证据，按 [frontend-e2e](../skills/frontend-e2e/SKILL.md) 验字段和交互；最终版本/环境/发布约定跟随所属项目。工具提供观察，不用可用性测试冒充审美验收。
 
+### 交付检查
+
+| 检查项 | 怎么查、留下什么证据 |
+|---|---|
+| 仓库类型 | 由目标仓 origin 确认平台和项目。GitHub 用 `gh repo view OWNER/REPO --json visibility,licenseInfo` 核实可见性与许可；其他平台读取对应元数据。公开可见与开源授权分别记录。私有、内部或可见性未知时，仅本地检查；公开仓缺许可证时记录缺口。 |
+| 脚本与构建环境 | 对照 package.json、锁文件、README、CI 和部署配置，核实实际运行的脚本及包管理器。用目标模式运行适用的检查、测试、生产构建或打包。对照源码读取点、示例配置和 CI 变量检查必填键、环境选择、构建期与运行期、客户端可见范围。证据只记变量名、用途和缺失状态。 |
+| 产物大小 | 网站从生产构建记录入口 JS/CSS 和主要分块的原始及压缩大小；包用 `npm pack --dry-run --json` 记录压缩包、解包大小和文件清单。用同口径基线或项目预算比较，标出增量来源。第一次测量记为基线。 |
+| 发布记录 | 对照本次交付范围、package.json 版本、远端标签、CHANGELOG 版本条目及平台 Release 正文。GitHub 可用 `gh release view TAG` 核实；普通开发改动记入项目的待发布区。分别记录缺项、项目的分发方式以及是否实际发布。 |
+| 开源项目质检 | 对公开仓调用 [Scorecard 的 project-maturity-audit](https://github.com/supercli-site/scorecard/tree/main/skills/project-maturity-audit)，关联其检查结果。使用配套 CLI 时运行 `scorecard OWNER/REPO --type github --fresh`。复用已有证据，不另抄一份质检规则。 |
+
 ## 参考来源
 
 旧 CS `frontend_conventions` 与 `ui-design-references` 中的组件复用、路由核查、运行时证据及状态完整性方法已在这里收敛；项目事故和品牌映射继续由项目维护。历史标杆如 Stripe、Linear、Vercel 可以启发具体问题的方案，但不产生跨产品字体/配色/动效门槛。

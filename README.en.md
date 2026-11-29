@@ -18,6 +18,7 @@ The CLI coordinates independent skills. The first two are the foundation; load t
 | [browser-harness](https://github.com/browser-use/browser-harness) | Browser control and evidence where the project permits it |
 | [landing-page-design](https://github.com/elayadesign/ai-design-skills/tree/main/skills/landing-page-design) | Conversion strategy and audience objections |
 | [design-to-motion](https://github.com/elayadesign/ai-design-skills/tree/5e578402da175cdc539c900e4b09ceecfadcb37c/skills/design-to-motion) | Motion choreography and MP4/GIF export; pinned readable version |
+| [project-maturity-audit](https://github.com/supercli-site/scorecard/tree/main/skills/project-maturity-audit) | Public repository maturity and release evidence |
 
 ## Curating the workflow
 
