@@ -58,6 +58,7 @@ When a project already has a design contract, the skill follows it. If the user 
 
 | Skill | Use it for |
 |---|---|
+| [product-iteration](skills/product-iteration/SKILL.md) | Define a product from a real workflow and review information hierarchy, performance, and visual decisions |
 | [ui-design](skills/ui-design/SKILL.md) | **Single entry point**: project design contract, direction, tokens, implementation and acceptance |
 | [ui-restore](skills/ui-restore/SKILL.md) | Rebuild from Figma, product requirements or screenshots and trace visual differences |
 | [apple-design](skills/apple-design/SKILL.md) | Release velocity, projected snap targets and interrupted gestures |

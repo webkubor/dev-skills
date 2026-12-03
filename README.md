@@ -89,6 +89,7 @@ npx skills add webkubor/ui-craft
 
 | Skill | 适合处理 |
 |---|---|
+| [product-iteration](skills/product-iteration/SKILL.md) | 从真实业务闭环定义产品，评审信息层级、性能和视觉取舍 |
 | [ui-design](skills/ui-design/SKILL.md) | **唯一入口**：从项目设计契约、方向和 tokens，到实现与验收 |
 | [ui-restore](skills/ui-restore/SKILL.md) | 按 Figma、PRD 或截图还原页面并追踪视觉偏差根因 |
 | [apple-design](skills/apple-design/SKILL.md) | 自定义拖拽松手后的速度交接与中途接管 |
