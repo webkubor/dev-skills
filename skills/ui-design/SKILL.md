@@ -1,6 +1,7 @@
 ---
 name: ui-design
 description: 项目 UI 设计入口。开放源码项目的 UI 设计使用 `gemini-frontend-design` 统一视觉和交互，使用 `modern-web-guidance` 选择浏览器能力、核对兼容性和降级方式。
+version: "1.0.0"
 ---
 
 # 项目 UI 设计
