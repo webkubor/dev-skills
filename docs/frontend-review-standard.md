@@ -31,7 +31,7 @@
 
 ## 2. 改动前写产品设计契约
 
-每个核心页面或工作流先填写以下契约。资料不足时标记假设及其验证方式；推断不写成用户研究事实。
+每个核心页面或工作流先填写以下契约。用户、任务和需求本身是否成立，先按 [product-skills](https://github.com/webkubor/product-skills) 的 `product-iteration` 与 `requirement-review` 判断；本契约只承接其结论，落到 UI 决策。资料不足时标记假设及其验证方式；推断不写成用户研究事实。
 
 ```text
 用户与任务：谁在什么环境完成什么工作？

@@ -33,6 +33,7 @@ ui-craft 是个人 UI 工程的 CLI 总入口。前两项是日常基础，其�
 | [browser-harness](https://github.com/browser-use/browser-harness) | 项目允许时提供浏览器驱动与取证 |
 | [landing-page-design](https://github.com/elayadesign/ai-design-skills/tree/main/skills/landing-page-design) | 专门分析落地页受众、转化目标和阻力 |
 | [design-to-motion](https://github.com/elayadesign/ai-design-skills/tree/5e578402da175cdc539c900e4b09ceecfadcb37c/skills/design-to-motion) | 静态稿编排与 MP4/GIF 导出；链接固定到可读取版本 |
+| [product-skills](https://github.com/webkubor/product-skills) | 产品逻辑：需求是否合理、产品定义与迭代评审、产品哲学、思维透镜。UI 之前先定「该不该做、为谁做」 |
 | [project-maturity-audit](https://github.com/supercli-site/scorecard/tree/main/skills/project-maturity-audit) | 公开项目成熟度与发布资料质检 |
 
 ## 入口与取舍
@@ -89,7 +90,6 @@ npx skills add webkubor/ui-craft
 
 | Skill | 适合处理 |
 |---|---|
-| [product-iteration](skills/product-iteration/SKILL.md) | 从真实业务闭环定义产品，评审信息层级、性能和视觉取舍 |
 | [ui-design](skills/ui-design/SKILL.md) | **唯一入口**：从项目设计契约、方向和 tokens，到实现与验收 |
 | [ui-restore](skills/ui-restore/SKILL.md) | 按 Figma、PRD 或截图还原页面并追踪视觉偏差根因 |
 | [apple-design](skills/apple-design/SKILL.md) | 自定义拖拽松手后的速度交接与中途接管 |

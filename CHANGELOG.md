@@ -2,6 +2,12 @@
 
 格式参考 [Keep a Changelog](https://keepachangelog.com/zh-CN/1.1.0/)。
 
+## [Unreleased]
+
+### Changed
+
+- 产品定义与迭代评审移出本仓：删除 `skills/product-iteration`，改用 [product-skills](https://github.com/webkubor/product-skills) 的 `product-iteration`（同名 skill，已迁入）与 `requirement-review`；README、`llms.txt` 与评审标准「产品设计契约」改为引用该仓。已安装旧 `product-iteration` 的 Agent 需从 product-skills 重新安装。提出：owner（2026-12-04 拍板）｜关联：webkubor/product-skills#1
+
 ## [1.0.1] - 2026-11-11
 
 - CLI 统一使用 `ui-craft` 命令。仍调用 `frontend-ui-craft` 的脚本需更新命令名。

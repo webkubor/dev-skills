@@ -8,7 +8,7 @@ ui-craft 帮助 AI coding agent 做出更好的页面和组件。`ui-design` 是
 
 个人 UI 工作统一从 `ui-design` 进入。每项能力只保留一个负责的 skill。效果不好就改或替换，不再使用就连同分发入口一起删除。分工见[流程表](docs/ui-design.md)。
 
-[product-iteration](skills/product-iteration/SKILL.md) 处理产品定义和迭代评审，先从实际业务闭环倒推需求，再用真实页面和任务验收。
+产品定义、需求判断和迭代评审不在本仓，使用 [product-skills](https://github.com/webkubor/product-skills) 的 `product-iteration` 与 `requirement-review`；ui-craft 负责之后的视觉、交互与实现。
 
 ## 用户问题与回答
 
