@@ -49,7 +49,7 @@ tags: [subtraction, deletion, maintenance, decision, agent-governance]
 2. **不在实跑清单** — 脚本不在 launchd / crontab / CI / hooks 里；不跑的脚本等于不存在
 3. **自称已废** — 文件里写着「已废除 / 已下线 / 已退役 / deprecated」
 4. **服务对象已消失** — 它服务的表被 DROP、命令被删、端点返 410、上游项目已归档
-5. **真源已迁移** — 同一事实有了新的权威出处，这份是残留的第二真源（违反 `ssot`）
+5. **真源已迁移** — 同一事实有了新的权威出处，这份是残留的第二真源（违反单一真源原则）
 6. **过程性文档已完成或已停摆** — 方案稿、迁移计划、交接清单，要么落地成 task 要么删
 
 ## 什么时候才真的需要问
@@ -75,6 +75,6 @@ tags: [subtraction, deletion, maintenance, decision, agent-governance]
 ## 与其他透镜的关系
 
 - `complexity` 管**别新增**偶发复杂度，本条管**主动清掉**已存在的 —— 方向相反，互补
-- `ssot` 给出最常见的删除理由：第二真源就是该删的那个
+- `ssot`（单一真源，CortexOS 专属透镜）给出最常见的删除理由：第二真源就是该删的那个
 - `second-order` 提醒删要删干净：代码、文档、检查项、路由表一起走
-- `brain-over-hands` 是前提：判据机械时，判断该由规则完成，不该占用主人的注意力
+- `brain-over-hands`（脑高于手脚，CortexOS 专属透镜）是前提：判据机械时，判断该由规则完成，不该占用主人的注意力
