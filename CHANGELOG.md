@@ -1,0 +1,15 @@
+# 更新日志
+
+## v1.0.0（2026-12-04）
+
+### 新增功能
+
+- 新建产品技能仓，产品逻辑与 UI 分开维护。提出：owner（2026-12-04 拍板）｜关联：product-skills#1
+- `requirement-review`：决策、合并、部署、审 PR 前先判断需求是否合理的四个问题，来自 CortexOS 治理规则 §1.5 ④。提出：owner（2026-12-04）｜关联：product-skills#1
+- `product-principles`：产品哲学「用户功能、用户反馈、更新日志、用户贡献做成一条线」，以及判断优先顺序、核心价值观、思维原则。提出：owner（2026-12-04）｜关联：product-skills#1
+- `product-iteration`：从 ui-craft 迁入，并合入 CortexOS 原 `product-ux-discipline` 作为 MVP 阶段门禁参考。提出：owner（2026-12-04）｜关联：product-skills#1
+- `thinking-models`：从 CortexOS 迁入 10 个通用思维透镜（worse-is-better、amdahls-law、conways-law、galls-law、robustness、complexity、subtraction、failure、second-order、happens-before）。提出：owner（2026-12-04）｜关联：product-skills#1
+
+### 注意事项
+
+- ui-craft 和 CortexOS 不再保留这些正文，只留指向本仓的引用。
