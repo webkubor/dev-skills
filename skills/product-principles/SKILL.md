@@ -1,7 +1,7 @@
 ---
 name: product-principles
 description: 产品哲学与判断顺序：用户功能、用户反馈、更新日志、用户贡献做成一条线；PDCA 闭环；判断力先于执行效率。适用于定产品方向、排功能优先级、写发版更新日志前想清楚「这条从哪来、给谁看」、回答「我们做产品的原则是什么」。触发词：产品哲学、产品原则、一条线、用户反馈闭环、更新日志写给谁、用户贡献、PDCA、判断优先顺序。
-version: 1.0.0
+version: 1.0.1
 license: MIT
 author: webkubor
 category: product

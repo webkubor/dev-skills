@@ -1,5 +1,11 @@
 # 更新日志
 
+## v1.0.1（2026-12-04）
+
+### 变更
+
+- `thinking-models` 的 `subtraction` 透镜不再复述减法定律与判据，改为指向 deadcode-reaper-skill「核心定律」一节；那里写明客观判据可直接删，价值判断归 owner。提出：owner（2026-12-04 拍板）｜关联：webkubor/deadcode-reaper-skill#4
+
 ## v1.0.0（2026-12-04）
 
 ### 新增功能

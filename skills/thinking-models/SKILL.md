@@ -1,7 +1,7 @@
 ---
 name: thinking-models
 description: 十个思维透镜，做决策和拆问题时按场景挑一个用：简单优先、只优化瓶颈、组织决定架构、从简单系统演化、宽进严出、复杂度最小化、减法优先、为失败设计、二阶效应、执行时序。触发词：思维透镜、思维框架、决策前想清楚、worse is better、Amdahl、Conway、Gall、Postel、二阶效应、减法、happens-before、该不该做、怎么拆。
-version: 1.0.0
+version: 1.0.1
 license: MIT
 author: webkubor
 category: thinking
@@ -19,7 +19,7 @@ category: thinking
 | [galls-law](references/galls-law.md) | 能用的复杂系统都从能用的简单系统长出来 | 新建系统或大改之前 |
 | [robustness](references/robustness.md) | 对外宽容接收，对内严格产出 | 定接口边界和解析容错 |
 | [complexity](references/complexity.md) | 本质复杂度和偶发复杂度分开，为想象的边缘预设计是负收益 | 拆需求、评估改动该不该做 |
-| [subtraction](references/subtraction.md) | 无用本身就是删除的理由，保留才需要论证 | 加代码、加配置、加功能之前 |
+| [subtraction](references/subtraction.md) | 减法优先；定律与判据见 deadcode-reaper-skill，价值由 owner 判定 | 加代码、加配置、加功能之前 |
 | [failure](references/failure.md) | 显式报错、快速失败、可追溯 | 写错误处理、降级和恢复 |
 | [second-order](references/second-order.md) | 每个决策有三类后果：想要的、没想到的、不想但跑不掉的 | 决策前追问「然后会发生什么」 |
 | [happens-before](references/happens-before.md) | 没有共享时钟，只有因果顺序 | 排查竞态、幂等、重复执行 |

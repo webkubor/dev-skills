@@ -1,7 +1,7 @@
 ---
 name: requirement-review
 description: 做决策、合并、部署或审 PR/MR 之前，先判断需求本身是否合理，再看实现对不对。适用于审 PR/MR、拍板方案、上线前复核、接到来源不明的需求单。触发词：需求合理吗、该不该做、审 PR、审 MR、合并前、部署前、需求评审、这个改动有没有依据。
-version: 1.0.0
+version: 1.0.1
 license: MIT
 author: webkubor
 category: product

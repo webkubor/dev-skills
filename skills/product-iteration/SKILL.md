@@ -1,7 +1,7 @@
 ---
 name: product-iteration
 description: 用真实业务闭环定义产品、收敛迭代和评审页面。适用于讨论产品要解决什么、新产品从零启动的阶段门禁、页面信息太少或太密、交互是否顺手、视觉方案怎么比较，以及如何用真实任务验收。触发词：产品定义、产品迭代、用户故事、任务流、MVP、走查、功能三问、页面信息层级、真实任务验收。
-version: 1.0.0
+version: 1.0.1
 license: MIT
 author: webkubor
 category: product
