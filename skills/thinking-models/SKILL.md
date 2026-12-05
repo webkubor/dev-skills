@@ -1,7 +1,7 @@
 ---
 name: thinking-models
 description: 十个思维透镜，做决策和拆问题时按场景挑一个用：简单优先、只优化瓶颈、组织决定架构、从简单系统演化、宽进严出、复杂度最小化、减法优先、为失败设计、二阶效应、执行时序。触发词：思维透镜、思维框架、决策前想清楚、worse is better、Amdahl、Conway、Gall、Postel、二阶效应、减法、happens-before、该不该做、怎么拆。
-version: 1.0.3
+version: 1.1.0
 license: MIT
 author: webkubor
 category: thinking
