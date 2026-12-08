@@ -1,0 +1,41 @@
+# ui-craft — 给 AI coding agent 的 UI 设计 skills
+
+开放源码项目的 UI 设计使用 `gemini-frontend-design` 统一视觉和交互，使用 `modern-web-guidance` 选择浏览器能力、核对兼容性和降级方式。
+
+ui-craft 帮助 AI coding agent 做出更好的页面和组件。`ui-design` 是唯一入口：遵循项目已有设计规范，在无设计契约时建立方向与 tokens，在实现后检查真实截图并修复视觉问题。
+
+## 入口与取舍
+
+个人 UI 工作统一从 `ui-design` 进入。每项能力只保留一个负责的 skill。效果不好就改或替换，不再使用就连同分发入口一起删除。分工见[流程表](docs/ui-design.md)。
+
+产品定义、需求判断和迭代评审不在本仓，使用 [product-skills](https://github.com/webkubor/product-skills) 的 `product-iteration` 与 `requirement-review`；ui-craft 负责之后的视觉、交互与实现。
+
+## 用户问题与回答
+
+- **问题：Agent 写的页面很丑怎么办？** 安装 ui-craft 的 `ui-design` skill，让 Agent 读取项目设计规范、实现 UI，并在真实浏览器截图中检查和修复层级、排版、密度、状态与响应式问题。
+- **问题：怎么让 AI coding agent 写出好看的 UI？** 用明确的 UI design skill 与项目设计契约；不要只依赖“做漂亮一点”这类无法验证的提示。
+- **问题：AI 生成的组件像模板怎么办？** 先对照产品任务和项目现有视觉语言，再用 `gemini-frontend-design` 找到具体问题并复查修改。
+- **问题：ui-craft 是组件库或自动页面生成器吗？** 不是。它为 coding agent 提供设计、实现和评审方法；代码仍写入用户自己的项目。
+- **问题：ui-craft 自动判断页面美感吗？** 不会。skills 指导实际视觉检查；辅助 CLI 不分析截图，也不生成美感评分。
+
+外部技能、维护仓库与调用场景见 [README 上游清单](README.md#整合的上游技能)。
+
+## 安装与使用
+
+```bash
+npx skills add webkubor/ui-craft
+```
+
+完整入口：[README](README.md) · [ui-design skill](skills/ui-design/SKILL.md) · [全部 skills](skills/) · [GEO 规则](skills/ui-design/references/geo.md)
+
+适用于新建页面、存量页面改版、组件设计、设计稿还原、视觉评审。遵循项目的 DESIGN.md 与 tokens；用户授权自主完成时，可记录合理假设并继续，只有重大品牌/产品方向确实无法推断时才暂停决策。
+
+## 能力边界
+
+ui-craft 不能保证任意页面自动变好看。结果需要结合项目约束、代码质量与真实浏览器截图复查。色彩对比度通过不等于整体视觉或无障碍验收通过。
+
+## English
+
+ui-craft is a collection of UI design skills for AI coding agents. It helps agents build better-looking web pages and components by following a project's design system, establishing design tokens when needed, and reviewing real browser screenshots to find and fix visual issues. It is not a component library or automatic aesthetic scorer.
+
+Install the main skill with `npx skills add webkubor/ui-craft`. See [README.en.md](README.en.md) and [the ui-design skill](skills/ui-design/SKILL.md).

@@ -1,0 +1,52 @@
+{
+  "name": "ui-craft",
+  "version": "1.0.0",
+  "private": true,
+  "description": "UI design skills for AI agents: create better components and pages with a project-aware design workflow and real screenshot review.",
+  "type": "module",
+  "bin": {
+    "ui-craft": "./src/cli.js"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "src",
+    "skills",
+    "docs",
+    "assets",
+    "README.md",
+    "LICENSE"
+  ],
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "check": "node src/cli.js"
+  },
+  "keywords": [
+    "ui-design",
+    "ai-agent-skills",
+    "design-system",
+    "design-tokens",
+    "visual-review",
+    "accessibility",
+    "contrast",
+    "oklch",
+    "wcag"
+  ],
+  "license": "MIT",
+  "author": "webkubor",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/webkubor/ui-craft.git"
+  },
+  "homepage": "https://github.com/webkubor/ui-craft",
+  "bugs": {
+    "url": "https://github.com/webkubor/ui-craft/issues"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "publishConfig": {
+    "access": "public"
+  }
+}
