@@ -1,6 +1,6 @@
 # 个人 UI 工作入口
 
-所有个人项目的 UI 任务从 [ui-design](../skills/ui-design/SKILL.md) 开始。视觉和交互设计用 `gemini-frontend-design`，浏览器能力与兼容策略用 `modern-web-guidance`。每个项目先确定风格，再沿真实任务路径验收。采用的标识、色系、材质、内容层级和动效记在该项目的 DESIGN.md。
+所有个人项目的 UI 任务从 [ui-design](../../skills/ui-design/SKILL.md) 开始。视觉和交互设计用 `gemini-frontend-design`，浏览器能力与兼容策略用 `modern-web-guidance`。每个项目先确定风格，再沿真实任务路径验收。采用的标识、色系、材质、内容层级和动效记在该项目的 DESIGN.md。
 
 外部任务按 [README 上游清单](../README.md#整合的上游技能)选择。新建品牌或重做 LOGO 交给 logo-brand-designer；已有标识的项目直接读取资产。日常视觉评审在 Gemini 设计流程内完成，项目要求的截图和浏览器工具优先。
 

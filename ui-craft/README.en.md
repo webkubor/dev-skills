@@ -4,7 +4,7 @@ Use `gemini-frontend-design` for visual and interaction design and `modern-web-g
 
 > UI design skills for AI coding agents: build better-looking components and pages, then inspect the real interface and refine it.
 
-[中文主说明](README.md) · [Main skill](skills/ui-design/SKILL.md) · [Changelog](CHANGELOG.md)
+[中文主说明](README.md) · [Main skill](../skills/ui-design/SKILL.md) · [Changelog](CHANGELOG.md)
 
 ## Integrated upstream skills
 
@@ -18,7 +18,7 @@ The CLI coordinates independent skills. The first two are the foundation; load t
 | [browser-harness](https://github.com/browser-use/browser-harness) | Browser control and evidence where the project permits it |
 | [landing-page-design](https://github.com/elayadesign/ai-design-skills/tree/main/skills/landing-page-design) | Conversion strategy and audience objections |
 | [design-to-motion](https://github.com/elayadesign/ai-design-skills/tree/5e578402da175cdc539c900e4b09ceecfadcb37c/skills/design-to-motion) | Motion choreography and MP4/GIF export; pinned readable version |
-| [product-skills](https://github.com/webkubor/product-skills) | Product logic before UI: whether a requirement holds, product definition and iteration review, product principles, thinking models |
+| [product-skills](../docs/product.md) | Product logic before UI: whether a requirement holds, product definition and iteration review, product principles, thinking models |
 | [project-maturity-audit](https://github.com/supercli-site/scorecard/tree/main/skills/project-maturity-audit) | Public repository maturity and release evidence |
 
 ## Curating the workflow
@@ -44,7 +44,7 @@ Use it for everyday components as well as full pages. It gives the agent a concr
 ## Install
 
 ```bash
-npx skills add webkubor/ui-craft
+npx skills add webkubor/dev-skills
 ```
 
 For everyday interaction fixes, load only the main skill and verify once with the project’s existing tests. Load specialist guidance when the task calls for it.
@@ -59,10 +59,10 @@ When a project already has a design contract, the skill follows it. If the user 
 
 | Skill | Use it for |
 |---|---|
-| [ui-design](skills/ui-design/SKILL.md) | **Single entry point**: project design contract, direction, tokens, implementation and acceptance |
-| [ui-restore](skills/ui-restore/SKILL.md) | Rebuild from Figma, product requirements or screenshots and trace visual differences |
-| [apple-design](skills/apple-design/SKILL.md) | Release velocity, projected snap targets and interrupted gestures |
-| [frontend-e2e](skills/frontend-e2e/SKILL.md) | Browser acceptance for page structure, fields and interactions |
+| [ui-design](../skills/ui-design/SKILL.md) | **Single entry point**: project design contract, direction, tokens, implementation and acceptance |
+| [ui-restore](../skills/ui-restore/SKILL.md) | Rebuild from Figma, product requirements or screenshots and trace visual differences |
+| [apple-design](../skills/apple-design/SKILL.md) | Release velocity, projected snap targets and interrupted gestures |
+| [frontend-e2e](../skills/frontend-e2e/SKILL.md) | Browser acceptance for page structure, fields and interactions |
 
 ## GEO and machine-readable overview
 
@@ -75,7 +75,7 @@ This page directly answers common searches such as “How do I stop AI agents fr
 The repository also includes a zero-runtime-dependency CLI for checking declared color pairs, sampling computed styles and validating UI review records. It supports the skills; it does not design a page or judge screenshot aesthetics.
 
 ```bash
-npm install -D github:webkubor/ui-craft
+npm install -D github:webkubor/dev-skills
 npx ui-craft --init
 npx ui-craft check
 npx ui-craft review --init ui-review.json

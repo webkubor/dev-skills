@@ -12,7 +12,7 @@
   },
   "files": [
     "src",
-    "skills",
+    
     "docs",
     "assets",
     "README.md",
@@ -37,11 +37,12 @@
   "author": "webkubor",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/webkubor/ui-craft.git"
+    "url": "git+https://github.com/webkubor/dev-skills.git",
+    "directory": "ui-craft"
   },
-  "homepage": "https://github.com/webkubor/ui-craft",
+  "homepage": "https://github.com/webkubor/dev-skills/tree/main/ui-craft",
   "bugs": {
-    "url": "https://github.com/webkubor/ui-craft/issues"
+    "url": "https://github.com/webkubor/dev-skills/issues"
   },
   "engines": {
     "node": ">=18"

@@ -23,4 +23,4 @@
 | [references/maintainability.md](references/maintainability.md) | DESIGN.md 与 tokens 的维护 |
 | [references/decision-visualization.md](references/decision-visualization.md) | 需要用户决策时的预览与交接参考 |
 
-六阶段总纲见 [docs/ui-design.md](../../docs/ui-design.md)。
+六阶段总纲见 [docs/ui-design.md](../../ui-craft/docs/ui-design.md)。

@@ -1,33 +1,43 @@
 #!/usr/bin/env bash
 # dev-skills 统一安装入口：把一个 skill 挂进本机各 Agent 的 skills 目录。
-# 底层仍用各 skill 自带的安装器（两者共用同一份规范源），本脚本只做转发。
+# 自带安装器的 skill 走自己的；其余（产品、UI 类）经 scripts/install-skill.py 复用规范安装器。
 set -euo pipefail
 HERE="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)"
+GENERIC="$HERE/scripts/install-skill.py"
+
+usage() {
+  echo "用法: ./install.sh <skill|all> [安装器参数...]" >&2
+  echo "" >&2
+  echo "  <skill>  skills/ 下任一目录名，例如 gitflow、prd、ui-design" >&2
+  echo "  all      把 skills/ 下全部 skill 依次装上" >&2
+  echo "" >&2
+  echo "安装器参数：--list（只看会装到哪）/ --copy / --uninstall / --target <claude|codex|agents|dsh|magpie|hermes>" >&2
+  echo "给 Node 包接发版门禁是另一件事，用 skills/release-sync/install-version-gate.sh。" >&2
+  echo "" >&2
+  echo "可装的 skill：" >&2
+  for d in "$HERE"/skills/*/; do [ -f "$d/SKILL.md" ] && echo "  $(basename "$d")" >&2; done
+}
+
+install_one() {
+  local name="$1"; shift
+  local dir="$HERE/skills/$name"
+  [ -f "$dir/SKILL.md" ] || { echo "未知 skill: $name" >&2; usage; exit 1; }
+  case "$name" in
+    gitflow|pr-contributor) bash "$dir/install.sh" "$@" ;;
+    release-sync)           bash "$dir/install-skill.sh" "$@" ;;
+    *)                      python3 "$GENERIC" "$name" "$@" ;;
+  esac
+}
 
 case "${1:-}" in
-  gitflow)
-    exec bash "$HERE/skills/gitflow/install.sh" "${@:2}"
+  -h|--help|"") usage; exit 0 ;;
+  all)
+    shift
+    for d in "$HERE"/skills/*/; do
+      [ -f "$d/SKILL.md" ] || continue
+      echo "== $(basename "$d")"
+      install_one "$(basename "$d")" "$@"
+    done
     ;;
-  pr-contributor)
-    exec bash "$HERE/skills/pr-contributor/install.sh" "${@:2}"
-    ;;
-  release-sync)
-    exec bash "$HERE/skills/release-sync/install-skill.sh" "${@:2}"
-    ;;
-  -h|--help|"")
-    echo "用法: ./install.sh <skill> [安装器参数...]" >&2
-    echo "" >&2
-    echo "  gitflow         小白前台：中文触发词走 GitFlow 分支流程" >&2
-    echo "  pr-contributor  后台：个人仓交付 / 上游 PR 贡献" >&2
-    echo "  release-sync    后台：发版版本号同步（skill 本体）" >&2
-    echo "" >&2
-    echo "安装器参数见各 skill 的 README，例如 --list / --copy / --uninstall / --target。" >&2
-    echo "" >&2
-    echo "注意：给 Node 包接发版门禁是另一件事，用 skills/release-sync/install-version-gate.sh。" >&2
-    exit 0
-    ;;
-  *)
-    echo "未知 skill: $1（可选: pr-contributor | release-sync）" >&2
-    exit 1
-    ;;
+  *) name="$1"; shift; install_one "$name" "$@" ;;
 esac

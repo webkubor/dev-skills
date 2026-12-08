@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 /**
- * skills/ 与 docs/ 的链接检查。
+ * skills/、docs/ 与 ui-craft/docs/ 的链接检查（2026-12-08 随 ui-craft 并入 dev-skills 移到仓根）。
  *
  * 为什么要单独一个门禁：2026-10-30 迁移时把 skills 里的 ../../docs/x.md 相对链接
  * 改成绝对 URL，第一次替换的正则写错，全部塌成 `blob/main/../`（HTTP 404）；
@@ -23,8 +23,8 @@ import { fileURLToPath } from 'node:url'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const OFFLINE = process.argv.includes('--offline')
-const OWN_PREFIX = 'https://github.com/webkubor/ui-craft/blob/main/'
-const OWN_DOC = /^https:\/\/github\.com\/webkubor\/ui-craft\/blob\/main\/[A-Za-z0-9._/-]+\.md$/
+const OWN_PREFIX = 'https://github.com/webkubor/dev-skills/blob/main/'
+const OWN_DOC = /^https:\/\/github\.com\/webkubor\/dev-skills\/blob\/main\/[A-Za-z0-9._/-]+\.md$/
 
 function walk(dir, out = []) {
   for (const name of readdirSync(dir)) {
@@ -35,7 +35,7 @@ function walk(dir, out = []) {
   return out
 }
 
-const files = [...walk(join(ROOT, 'skills')), ...walk(join(ROOT, 'docs'))]
+const files = ['skills', 'docs', 'ui-craft/docs'].flatMap((d) => walk(join(ROOT, d)))
 const errors = []
 const ownUrls = new Set()
 const LINK = /\[[^\]]*\]\(([^)\s]+)\)/g
@@ -46,7 +46,7 @@ for (const file of files) {
     const raw = m[1]
     const target = raw.split('#')[0]
     if (!target || target.includes('<') || target.startsWith('mailto:')) continue
-    if (target.includes('github.com/webkubor/ui-craft')) {
+    if (target.includes('github.com/webkubor/dev-skills/blob/')) {
       if (!OWN_DOC.test(target)) {
         errors.push(`${relative(ROOT, file)}: 本仓链接形态非法 → ${target}`)
       } else {

@@ -6,11 +6,11 @@ Route personal UI work through `ui-design`. Each distinct job has one owner. Imp
 
 ## What this repository is
 
-`ui-craft` is a set of UI design skills for AI coding agents. Its main entry is `skills/ui-design/SKILL.md`, supported by focused design, implementation and review skills. A separate optional CLI provides color-pair checks, computed-style sampling, Vite setup and review-record validation.
+`ui-craft/` is the UI part of dev-skills (merged from the former ui-craft repo on 2026-12-08). Its main entry is `../skills/ui-design/SKILL.md`, supported by focused design, implementation and review skills. A separate optional CLI provides color-pair checks, computed-style sampling, Vite setup and review-record validation.
 
 ## Key files
 
-- `skills/`: skills distributed with the project; keep their links and frontmatter valid.
+- `../skills/`: the UI skills (ui-design, ui-restore, apple-design, frontend-e2e) live at the dev-skills repo root since 2026-12-08; keep their links and frontmatter valid.
 - `README.md` / `README.en.md` / `llms.txt`: Chinese-first product definition and installation guidance; update both README languages and the machine-readable summary together.
 - `docs/frontend-review-standard.md`: source of truth for UI review criteria.
 - `src/`: optional CLI; retain its zero runtime dependency design and actionable color correction values.
@@ -26,4 +26,4 @@ Route personal UI work through `ui-design`. Each distinct job has one owner. Imp
 
 ## Validation
 
-Before delivery, run `npm test`, `npm run check`, and `node scripts/check-links.mjs --offline`. Release documentation and package metadata must agree on the version. The package is distributed from GitHub, not published to npm.
+Before delivery, run `npm test`, `npm run check`, and `node ../scripts/check-links.mjs --offline` (from the repo root: `node scripts/check-links.mjs --offline`). Release documentation and package metadata must agree on the version. The package is distributed from GitHub, not published to npm.

@@ -8,7 +8,7 @@ ui-craft 帮助 AI coding agent 做出更好的页面和组件。`ui-design` 是
 
 个人 UI 工作统一从 `ui-design` 进入。每项能力只保留一个负责的 skill。效果不好就改或替换，不再使用就连同分发入口一起删除。分工见[流程表](docs/ui-design.md)。
 
-产品定义、需求判断和迭代评审不在本仓，使用 [product-skills](https://github.com/webkubor/product-skills) 的 `product-iteration` 与 `requirement-review`；ui-craft 负责之后的视觉、交互与实现。
+产品定义、需求判断和迭代评审不在本仓，使用 [product-skills](../docs/product.md) 的 `product-iteration` 与 `requirement-review`；ui-craft 负责之后的视觉、交互与实现。
 
 ## 用户问题与回答
 
@@ -23,10 +23,10 @@ ui-craft 帮助 AI coding agent 做出更好的页面和组件。`ui-design` 是
 ## 安装与使用
 
 ```bash
-npx skills add webkubor/ui-craft
+npx skills add webkubor/dev-skills
 ```
 
-完整入口：[README](README.md) · [ui-design skill](skills/ui-design/SKILL.md) · [全部 skills](skills/) · [GEO 规则](skills/ui-design/references/geo.md)
+完整入口：[README](README.md) · [ui-design skill](../skills/ui-design/SKILL.md) · [全部 skills](../skills/) · [GEO 规则](../skills/ui-design/references/geo.md)
 
 适用于新建页面、存量页面改版、组件设计、设计稿还原、视觉评审。遵循项目的 DESIGN.md 与 tokens；用户授权自主完成时，可记录合理假设并继续，只有重大品牌/产品方向确实无法推断时才暂停决策。
 
@@ -38,4 +38,4 @@ ui-craft 不能保证任意页面自动变好看。结果需要结合项目约�
 
 ui-craft is a collection of UI design skills for AI coding agents. It helps agents build better-looking web pages and components by following a project's design system, establishing design tokens when needed, and reviewing real browser screenshots to find and fix visual issues. It is not a component library or automatic aesthetic scorer.
 
-Install the main skill with `npx skills add webkubor/ui-craft`. See [README.en.md](README.en.md) and [the ui-design skill](skills/ui-design/SKILL.md).
+Install the main skill with `npx skills add webkubor/dev-skills`. See [README.en.md](README.en.md) and [the ui-design skill](../skills/ui-design/SKILL.md).

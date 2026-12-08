@@ -9,6 +9,8 @@ import {
 } from './setup.js'
 
 const SKILL_REPO = 'https://github.com/webkubor/logo-brand-designer.git'
+// ui-craft 并入 dev-skills 后，仓根 skills/ 里还有 git 与产品类 skill；setup 只铺 UI 这几个。
+const UI_SKILLS = ['ui-design', 'ui-restore', 'apple-design', 'frontend-e2e']
 const VITE_CONFIGS = ['vite.config.js', 'vite.config.ts', 'vite.config.mjs', 'vite.config.mts']
 
 function stamp() {
@@ -98,10 +100,10 @@ export function runSetup(args, cwd = process.cwd()) {
     const skillNotes = []
     if (flags.skill) {
       const skillsRoot = resolve(cwd, '.zcode/skills')
-      const bundledRoot = fileURLToPath(new URL('../skills/', import.meta.url))
+      const bundledRoot = fileURLToPath(new URL('../../skills/', import.meta.url))
       if (existsSync(bundledRoot)) {
         const bundled = readdirSync(bundledRoot, { withFileTypes: true })
-          .filter((d) => d.isDirectory()).map((d) => d.name).sort()
+          .filter((d) => d.isDirectory() && UI_SKILLS.includes(d.name)).map((d) => d.name).sort()
         const existing = existsSync(skillsRoot) ? readdirSync(skillsRoot) : []
         const { toInstall, skipped } = selectSkills(bundled, existing)
         if (!dry) {

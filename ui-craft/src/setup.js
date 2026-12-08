@@ -15,6 +15,8 @@ export const SETUP_PLUGINS = [
 ]
 
 /** 自我安装走 GitHub git 源：本 CLI 按体系惯例经 git 分发，不依赖 npm registry。 */
+// 2026-12-08 ui-craft 并入 dev-skills 的 ui-craft/ 子目录；npm 不支持从仓库子目录装包，
+// 这里继续指向已归档的旧仓 webkubor/ui-craft（只读但可装），旧仓因此不能删除。
 export const SELF_DEP = 'github:webkubor/ui-craft'
 
 export const SETUP_SCRIPTS = {

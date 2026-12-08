@@ -9,10 +9,10 @@
 </p>
 
 <p align="center">
-  <a href="https://github.com/webkubor/ui-craft/blob/main/LICENSE"><img src="https://img.shields.io/github/license/webkubor/ui-craft?style=for-the-badge&color=gold" alt="License"></a>
-  <a href="https://github.com/webkubor/ui-craft/actions/workflows/ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/webkubor/ui-craft/ci.yml?style=for-the-badge&color=4c9a6b" alt="CI"></a>
-  <a href="https://github.com/webkubor/ui-craft/stargazers"><img src="https://img.shields.io/github/stars/webkubor/ui-craft?style=for-the-badge&color=coral" alt="Stars"></a>
-  <a href="https://github.com/webkubor/ui-craft/releases/latest"><img src="https://img.shields.io/github/v/release/webkubor/ui-craft?style=for-the-badge&color=6c63ff" alt="GitHub Release"></a>
+  <a href="https://github.com/webkubor/dev-skills/blob/main/LICENSE"><img src="https://img.shields.io/github/license/webkubor/dev-skills?style=for-the-badge&color=gold" alt="License"></a>
+  <a href="https://github.com/webkubor/dev-skills/actions/workflows/ui-craft-ci.yml"><img src="https://img.shields.io/github/actions/workflow/status/webkubor/dev-skills/ui-craft-ci.yml?style=for-the-badge&color=4c9a6b" alt="CI"></a>
+  <a href="https://github.com/webkubor/dev-skills/stargazers"><img src="https://img.shields.io/github/stars/webkubor/dev-skills?style=for-the-badge&color=coral" alt="Stars"></a>
+  <a href="https://github.com/webkubor/dev-skills/releases/latest"><img src="https://img.shields.io/github/v/release/webkubor/dev-skills?style=for-the-badge&color=6c63ff" alt="GitHub Release"></a>
 </p>
 
 <p align="center">
@@ -33,7 +33,7 @@ ui-craft 是个人 UI 工程的 CLI 总入口。前两项是日常基础，其�
 | [browser-harness](https://github.com/browser-use/browser-harness) | 项目允许时提供浏览器驱动与取证 |
 | [landing-page-design](https://github.com/elayadesign/ai-design-skills/tree/main/skills/landing-page-design) | 专门分析落地页受众、转化目标和阻力 |
 | [design-to-motion](https://github.com/elayadesign/ai-design-skills/tree/5e578402da175cdc539c900e4b09ceecfadcb37c/skills/design-to-motion) | 静态稿编排与 MP4/GIF 导出；链接固定到可读取版本 |
-| [product-skills](https://github.com/webkubor/product-skills) | 产品逻辑：需求是否合理、产品定义与迭代评审、产品哲学、思维透镜。UI 之前先定「该不该做、为谁做」 |
+| [product-skills](../docs/product.md) | 产品逻辑：需求是否合理、产品定义与迭代评审、产品哲学、思维透镜。UI 之前先定「该不该做、为谁做」 |
 | [project-maturity-audit](https://github.com/supercli-site/scorecard/tree/main/skills/project-maturity-audit) | 公开项目成熟度与发布资料质检 |
 
 ## 入口与取舍
@@ -63,10 +63,10 @@ ui-craft 是个人 UI 工程的 CLI 总入口。前两项是日常基础，其�
 安装 ui-craft 的 `ui-design` skill，然后在 UI 任务开始时要求 Agent 使用它：
 
 ```bash
-npx skills add webkubor/ui-craft
+npx skills add webkubor/dev-skills
 ```
 
-也可以从 [ui-design 主入口](skills/ui-design/SKILL.md) 开始，按任务单独加载其它 skills。若项目已有 `DESIGN.md`，Agent 会遵循它；没有时，`ui-design` 会先建立设计依据。你已授权 Agent 自主完成时，它会记录设计假设并继续实现；涉及品牌或产品方向的关键选择才会提交预览供你决定。
+也可以从 [ui-design 主入口](../skills/ui-design/SKILL.md) 开始，按任务单独加载其它 skills。若项目已有 `DESIGN.md`，Agent 会遵循它；没有时，`ui-design` 会先建立设计依据。你已授权 Agent 自主完成时，它会记录设计假设并继续实现；涉及品牌或产品方向的关键选择才会提交预览供你决定。
 
 ### 常见问题
 
@@ -90,10 +90,10 @@ npx skills add webkubor/ui-craft
 
 | Skill | 适合处理 |
 |---|---|
-| [ui-design](skills/ui-design/SKILL.md) | **唯一入口**：从项目设计契约、方向和 tokens，到实现与验收 |
-| [ui-restore](skills/ui-restore/SKILL.md) | 按 Figma、PRD 或截图还原页面并追踪视觉偏差根因 |
-| [apple-design](skills/apple-design/SKILL.md) | 自定义拖拽松手后的速度交接与中途接管 |
-| [frontend-e2e](skills/frontend-e2e/SKILL.md) | 页面结构、字段与交互的浏览器验收 |
+| [ui-design](../skills/ui-design/SKILL.md) | **唯一入口**：从项目设计契约、方向和 tokens，到实现与验收 |
+| [ui-restore](../skills/ui-restore/SKILL.md) | 按 Figma、PRD 或截图还原页面并追踪视觉偏差根因 |
+| [apple-design](../skills/apple-design/SKILL.md) | 自定义拖拽松手后的速度交接与中途接管 |
+| [frontend-e2e](../skills/frontend-e2e/SKILL.md) | 页面结构、字段与交互的浏览器验收 |
 
 ## 真实评审，不把检查工具当审美
 
@@ -104,7 +104,7 @@ npx skills add webkubor/ui-craft
 仓库还提供零运行时依赖的 CLI，供色彩检查、页面样式采样和 UI 评审记录校验。它们辅助视觉工作，不代替设计和真实浏览器验收。
 
 ```bash
-npm install -D github:webkubor/ui-craft
+npm install -D github:webkubor/dev-skills
 npx ui-craft --init             # 创建色彩检查配置
 npx ui-craft check              # 检查已声明的色彩对，并给出可用修复值
 npx ui-craft review --init ui-review.json

@@ -16,6 +16,6 @@ version: "1.0.0"
 
 它是 **owner 的偏好基线，不是全局标准**：项目自己的 DESIGN.md + tokens 永远优先；owner 明说了「苹果风从来不是标准」——任何设计流派（HIG / Material / 潮流风格）都只是**可选参考源**，不因为「某家这么做」就采用。偏好只在「项目没反对且该交互确实出现」时启用。
 
-个人 UI 任务统一从这里进入。按[本地职责表](https://github.com/webkubor/ui-craft/blob/main/docs/ui-design.md)和[上游清单](https://github.com/webkubor/ui-craft/blob/main/README.md#整合的上游技能)选择专项工具；同一职责只调用一个 skill。
+个人 UI 任务统一从这里进入。按[本地职责表](https://github.com/webkubor/dev-skills/blob/main/ui-craft/docs/ui-design.md)和[上游清单](https://github.com/webkubor/dev-skills/blob/main/ui-craft/README.md#整合的上游技能)选择专项工具；同一职责只调用一个 skill。
 
-交付时分别检查[样式与阶段截图](https://github.com/webkubor/ui-craft/blob/main/docs/frontend-review-standard.md)和[工程交付项](https://github.com/webkubor/ui-craft/blob/main/docs/frontend-engineering-methods.md)，按仓库可见性选择开源质检。
+交付时分别检查[样式与阶段截图](https://github.com/webkubor/dev-skills/blob/main/ui-craft/docs/frontend-review-standard.md)和[工程交付项](https://github.com/webkubor/dev-skills/blob/main/ui-craft/docs/frontend-engineering-methods.md)，按仓库可见性选择开源质检。

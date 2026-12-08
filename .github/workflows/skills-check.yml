@@ -1,0 +1,26 @@
+name: skills check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 20 }
+      - name: frontmatter（name 与目录一致、带 version 和 description）
+        run: bash scripts/check-skills.sh
+      - name: 安装入口语法
+        run: bash -n install.sh
+      # 相对链接必须存在；本仓绝对链接（github.com/webkubor/dev-skills/blob/main/…）形态与可达性必须正常。
+      # 2026-10-30 ui-craft 迁移时曾把链接批量改成 blob/main/../（404），只查相对路径的检查放过了它。
+      - name: 链接
+        run: node scripts/check-links.mjs
