@@ -104,7 +104,7 @@ npx skills add webkubor/dev-skills
 仓库还提供零运行时依赖的 CLI，供色彩检查、页面样式采样和 UI 评审记录校验。它们辅助视觉工作，不代替设计和真实浏览器验收。
 
 ```bash
-npm install -D github:webkubor/dev-skills
+npm install -D file:/你的路径/dev-skills/ui-craft   # 先 git clone webkubor/dev-skills；CLI 不发 npm
 npx ui-craft --init             # 创建色彩检查配置
 npx ui-craft check              # 检查已声明的色彩对，并给出可用修复值
 npx ui-craft review --init ui-review.json

@@ -4,11 +4,14 @@ ui-craft 的主价值是帮助 Agent 设计并改进 UI 的 skills。CLI 是可�
 
 ## 安装
 
-在项目里安装 CLI：
+CLI 不发 npm，源码在 [webkubor/dev-skills](https://github.com/webkubor/dev-skills) 的 `ui-craft/` 子目录（npm 不支持从 git 仓库子目录装包）。先克隆，再按本机路径装进项目：
 
 ```bash
-npm install -D github:webkubor/ui-craft
+git clone https://github.com/webkubor/dev-skills.git
+npm install -D file:/你的路径/dev-skills/ui-craft
 ```
+
+`ui-craft setup` 会自动写入当前这份 CLI 的本机路径。旧写法 `github:webkubor/ui-craft` 已失效（旧仓 2026-12-08 删除）。
 
 CLI 统一使用 `ui-craft` 命令。
 

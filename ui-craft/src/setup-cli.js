@@ -147,7 +147,7 @@ CI 接入（GitHub Actions step 示例）：
 可选浏览器工具：
   ego-browser  参考 https://lite.ego.app
 
-说明：本 CLI 经 GitHub git 源分发（${SELF_DEP}），不依赖 npm registry；两个 vite 插件来自 npm。`)
+说明：本 CLI 不发 npm，按本机路径装（${SELF_DEP}，来自 webkubor/dev-skills 克隆）；两个 vite 插件来自 npm。`)
     return 0
   } catch (error) {
     console.error(`Setup error: ${error.message}`)

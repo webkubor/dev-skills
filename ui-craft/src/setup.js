@@ -1,4 +1,5 @@
 /** setup 的纯逻辑：依赖清单、包管理器探测、vite.config 幂等改写、scripts 注入。无 IO，便于测试。 */
+import { fileURLToPath } from 'node:url'
 
 /** setup 引导接入的 vite 插件。import 写法与各自 README 的推荐用法一致。 */
 export const SETUP_PLUGINS = [
@@ -14,10 +15,12 @@ export const SETUP_PLUGINS = [
   },
 ]
 
-/** 自我安装走 GitHub git 源：本 CLI 按体系惯例经 git 分发，不依赖 npm registry。 */
-// 2026-12-08 ui-craft 并入 dev-skills 的 ui-craft/ 子目录；npm 不支持从仓库子目录装包，
-// 这里继续指向已归档的旧仓 webkubor/ui-craft（只读但可装），旧仓因此不能删除。
-export const SELF_DEP = 'github:webkubor/ui-craft'
+/**
+ * 自我安装走本机路径：2026-12-08 ui-craft 并入 dev-skills 的 ui-craft/ 子目录，旧仓已删；
+ * npm 不支持从 git 仓库子目录装包，所以装的是正在运行的这份 CLI 所在目录（file: 依赖）。
+ * 换机器时先克隆 webkubor/dev-skills，再在项目里重跑 setup。
+ */
+export const SELF_DEP = `file:${fileURLToPath(new URL('..', import.meta.url)).replace(/\/$/, '')}`
 
 export const SETUP_SCRIPTS = {
   'ui-craft:check': 'ui-craft check',

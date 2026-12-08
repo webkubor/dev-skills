@@ -9,7 +9,8 @@
 - 根安装入口 `install.sh` 支持 `skills/` 下任一 skill 和 `all`；没有自带安装器的 skill 经 `scripts/install-skill.py` 复用规范安装器，不改各副本摘要。
 - 新增 `scripts/check-skills.sh`（frontmatter）与仓根 `scripts/check-links.mjs`（原 ui-craft 链接门禁，扩到 `skills/`、`docs/`、`ui-craft/docs/`），CI `skills-check.yml` 每次推送都跑。
 - skill 内指向旧仓 `github.com/webkubor/ui-craft/blob/main/…` 的链接改为 `github.com/webkubor/dev-skills/blob/main/ui-craft/…`。
-- 已知限制：`ui-craft setup` 写进消费项目的依赖仍是 `github:webkubor/ui-craft`（npm 不支持从仓库子目录装包），旧仓需归档保留、不能删除。
+- 旧仓 `webkubor/product-skills`、`webkubor/ui-craft` 先归档、后按 owner「归档的那两个 skills 删除就行」删除。删前把 ui-craft 旧仓 Orca worktree 里未提交的 4 条视觉规则实测证据搬进 `ui-craft/docs/visual-rules.json`。
+- CLI 安装改为本机路径：npm 不支持从 git 仓库子目录装包，`ui-craft setup` 写入的自依赖从 `github:webkubor/ui-craft` 改为 `file:<本机 dev-skills 克隆>/ui-craft`，文档同步改为「先克隆再按路径装」。已用旧写法的项目需重跑 setup 或手改依赖。
 
 ## [1.1.0] - 2026-11-27
 

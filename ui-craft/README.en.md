@@ -75,7 +75,7 @@ This page directly answers common searches such as “How do I stop AI agents fr
 The repository also includes a zero-runtime-dependency CLI for checking declared color pairs, sampling computed styles and validating UI review records. It supports the skills; it does not design a page or judge screenshot aesthetics.
 
 ```bash
-npm install -D github:webkubor/dev-skills
+npm install -D file:/path/to/dev-skills/ui-craft   # clone webkubor/dev-skills first; the CLI is not on npm
 npx ui-craft --init
 npx ui-craft check
 npx ui-craft review --init ui-review.json

@@ -26,4 +26,4 @@ Route personal UI work through `ui-design`. Each distinct job has one owner. Imp
 
 ## Validation
 
-Before delivery, run `npm test`, `npm run check`, and `node ../scripts/check-links.mjs --offline` (from the repo root: `node scripts/check-links.mjs --offline`). Release documentation and package metadata must agree on the version. The package is distributed from GitHub, not published to npm.
+Before delivery, run `npm test`, `npm run check`, and `node ../scripts/check-links.mjs --offline` (from the repo root: `node scripts/check-links.mjs --offline`). Release documentation and package metadata must agree on the version. The CLI is not published to npm; projects install it by local path (`file:<clone>/dev-skills/ui-craft`).

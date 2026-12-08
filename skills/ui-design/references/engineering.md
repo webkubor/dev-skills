@@ -18,7 +18,7 @@
 色彩配对检查和 Vite 接线均为可选能力。先在项目根目录查看 dry-run 的文件变更和依赖：
 
 ```bash
-npx ui-craft setup --dry-run
+node /你的路径/dev-skills/ui-craft/src/cli.js setup --dry-run   # 项目里还没装 CLI 时这样跑；装过后可用 npx ui-craft setup
 ```
 
 只有输出与项目当前依赖、Vite 插件和 scripts 确认兼容时才执行 `npx ui-craft setup`。setup 可能安装 CLI/插件并改写配置；不要对已安装同类能力的项目盲目重复接线。静态色彩检查也可单独使用：
