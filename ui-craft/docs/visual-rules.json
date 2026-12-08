@@ -4,7 +4,7 @@
   "rules": [
     {
       "id": "typography.command-legibility",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "trial",
       "dimension": "typography",
       "appliesWhen": "A command is a primary reading or copying object in a narrow layout.",
@@ -12,15 +12,28 @@
       "impact": "The user must reconstruct the command instead of scanning it as a coherent object.",
       "hypothesis": "Allocate command and action separate narrow-screen tracks before shrinking type.",
       "changes": ["Move copy action below the command at narrow widths.", "Preserve command tokens; use explicit local scrolling for unusually long commands.", "Check component padding, action width and command typography tokens together."],
-      "positiveCase": "SuperCLI 390px light default, observed 2026-10-26: final g in wrangler wraps to its own line. This is a failure case motivating the rule, not a validated improved result.",
+      "positiveCase": "SuperCLI 390px light default, observed 2026-10-26: final g in wrangler wraps to its own line. This is a failure case motivating the rule, not a validated improved result. Blog project directory (webkubor.online/projects) 390px dark, observed 2026-12-06: npm i @dsh-plugins/dsh-env-inspector is cut after 'dsh-env-insp'; 34px (about 4-5 characters) is hidden with no ellipsis, code box 233px against 266px of natural text. A 30-character command in the same row and the same command at 1440px are complete. The visible failure is clipping rather than character splitting.",
       "counterexample": "An intentionally multiline shell pipeline with complete tokens may improve readability; a single line is not universally required.",
       "verify": ["Same build, route, theme and width; inspect short and long commands.", "Keyboard focus and copy feedback stay reachable.", "No page overflow; declared command-local scrolling is acceptable."],
-      "promotionEvidence": "Needs comparable before/after screenshots, action checks and an independent reviewer; current evidence only supports a trial hypothesis.",
+      "promotionEvidence": "Two products now show the failure at 390px (SuperCLI wrap 2026-10-26, blog clip 2026-12-06). Still missing: a controlled before/after with the action moved to its own track, and an independent reviewer of that comparison.",
+      "validation": [
+        {
+          "date": "2026-12-06",
+          "kind": "screenshot-observation and interaction check",
+          "product": "webkubor.online /projects",
+          "environment": "live build (commit not recorded), dark, 390x844 and 1440x900, default state",
+          "evidence": ["projects-mobile-390-cmd-env-inspector", "projects-mobile-390-cmd-llm-hub", "projects-desktop-1440-cmd-env-inspector"],
+          "record": "ui-review-blog-2026-12-06.json (session artifact, ui-craft review: HOLD)",
+          "observation": "Longest command clipped by 34px at 390px; shorter command and desktop complete; copy button is focusable and changes to '\u2713 \u5df2\u590d\u5236'; page scrollWidth equals the viewport width.",
+          "result": "Failure reproduced on a second product; no candidate change was implemented, so there is no before/after.",
+          "limits": "Single reviewer for this rule. The code box has overflow-x: auto but no visible scroll cue, so the hidden characters are reachable only by swiping inside the box."
+        }
+      ],
       "sources": ["https://supercli.site/", "review-cli.md"]
     },
     {
       "id": "tokens.semantic-traceability",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "trial",
       "dimension": "color-tokens",
       "appliesWhen": "The product declares a token system shared across components or themes.",
@@ -28,15 +41,28 @@
       "impact": "Hierarchy and status become inconsistent, and changes acquire hidden side effects.",
       "hypothesis": "Trace primitive value → semantic alias → component/state usage before adding new values.",
       "changes": ["Document purpose, type, source, theme and component consumer.", "Use semantic roles for text, surfaces, actions and status.", "Keep product-specific exceptions explicit and review their impact."],
-      "positiveCase": "A repeated primary action acquires an unrelated hover color through a local literal; source trace can demonstrate the drift.",
-      "counterexample": "Several semantic aliases can intentionally resolve to the same value. Equal computed colors do not prove redundant tokens, and many computed colors do not prove source literals.",
+      "positiveCase": "A repeated primary action acquires an unrelated hover color through a local literal; source trace can demonstrate the drift. Blog webkubor.online, traced 2026-12-06: --text-on-brand (= --text-primary #fff1e6) is applied on --brand-ink #ffb79f backgrounds (1.51:1) while --text-inverse #241216 serves the same role elsewhere (10.68:1); runtime computed styles confirm the first pair on /downloads and /tools. A second break: 14 uses of --font-size-micro and --font-size-subheading have no definition, so /agents labels render at the 17px body size.",
+      "counterexample": "Several semantic aliases can intentionally resolve to the same value. Equal computed colors do not prove redundant tokens, and many computed colors do not prove source literals. Blog, 2026-12-06: src/views/projects/components/dsh-palettes.ts keeps 15 plugin palettes as literals with a documented reason (values must equal the plugin source); --brand-glaze, --color-primary and --color-matrix intentionally point at --brand-ink with comments.",
       "verify": ["Inspect token definitions and actual component references, not just computed color counts.", "Check normal, focus, selected and disabled states in declared themes."],
-      "promotionEvidence": "Requires source-traced examples and counterexamples from more than one product type.",
+      "promotionEvidence": "One product type is now source-traced with a drift example, a runtime confirmation and documented counterexamples (blog, 2026-12-06). Promotion still needs the same trace on a second product type.",
+      "validation": [
+        {
+          "date": "2026-12-06",
+          "kind": "source trace and runtime computed style",
+          "product": "webkubor.online (blog repository, main)",
+          "environment": "main branch working tree, read-only; live build for computed styles",
+          "evidence": ["F-brand-text-contrast"],
+          "record": "ui-review-blog-2026-12-06.json (session artifact, ui-craft review: HOLD)",
+          "observation": "221 colour tokens in :root, 44 of them raw literals with role names and no primitive scale; 79 tokens have no reference; global semantic names are redefined locally in the day/night lab; two palette copies exist under different names. The breaks that affect users are the brand text pair at 1.51:1 and the undefined font-size tokens.",
+          "result": "The trace works: every reported break was followed from component to token definition, and the two user-visible ones were confirmed at runtime.",
+          "limits": "One product type (content site with a token system). The contrast and font-size checks were not part of the screenshot scope."
+        }
+      ],
       "sources": ["https://www.designtokens.org/TR/2025.10/format/", "frontend-review-standard.md"]
     },
     {
       "id": "hierarchy.first-read-follows-task",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "proposed",
       "dimension": "hierarchy",
       "appliesWhen": "The product contract names a first-read object and primary action.",
@@ -44,15 +70,28 @@
       "impact": "The user must search for the next useful action despite the page appearing polished.",
       "hypothesis": "Redistribute size, position, contrast and spacing in favor of the task's first decision.",
       "changes": ["Promote the first-read object rather than enlarging every component.", "Group supporting metrics and separate primary from secondary actions.", "Retain a distinctive domain object or interaction rather than adding generic decoration."],
-      "positiveCase": "A monitoring screen hides the failed job and recovery action beneath four equal KPI cards; this is a hypothetical case to validate.",
-      "counterexample": "An editorial cover may deliberately prioritize atmosphere and title before navigation; copying monitoring-screen density would damage that task.",
+      "positiveCase": "A monitoring screen hides the failed job and recovery action beneath four equal KPI cards; this is a hypothetical case to validate. Blog home page, 2026-12-06: two reviewers who had not seen the contract both named the positioning headline as the first-read object and the cooperation link as the next action, at 1440px and 390px. Neither named the public data as the first-read object, although the contract lists it alongside the positioning.",
+      "counterexample": "An editorial cover may deliberately prioritize atmosphere and title before navigation; copying monitoring-screen density would damage that task. Blog /projects, same round: the page declares no first-read object and the two reviewers split between the page headline and the featured card. Reading pages (/philosophy, an article) have no primary action, so 'next action' is not a meaningful criterion there.",
       "verify": ["A new reviewer identifies the intended object and next action in the screenshot.", "Preserve the same task at narrow widths and in long-content states."],
-      "promotionEvidence": "Needs real task-oriented studies and independently reviewed before/after cases; hypothetical examples alone are insufficient.",
+      "promotionEvidence": "The verify criterion is now met on one product's home page by two independent reviewers (2026-12-06). Still missing: a trial plan with baseline, budget and guards, real task-oriented observation, and independently reviewed before/after cases.",
+      "validation": [
+        {
+          "date": "2026-12-06",
+          "kind": "independent review (blind first-screen test)",
+          "product": "webkubor.online /home, /projects, /philosophy, one article",
+          "environment": "live build, dark, first screens at 1440x900 and 390x844, default state",
+          "evidence": ["home-desktop-1440", "home-mobile-390", "projects-desktop-1440", "projects-mobile-390", "philosophy-desktop-1440", "philosophy-mobile-390", "article-desktop-1440", "article-mobile-390"],
+          "record": "ui-review-blog-2026-12-06.json (session artifact, ui-craft review: HOLD)",
+          "observation": "Two reviewers answered the same four questions per screenshot without seeing the contract. They agreed on the home page's first-read object and next action, split on the projects page, and independently reported the same seven visible defects.",
+          "result": "Criterion met on the home page; the split on /projects is a contract gap in the product, not a rule failure.",
+          "limits": "No change was made, so there is no before/after. Reviewers are agents, not users; no task was observed."
+        }
+      ],
       "sources": ["frontend-review-standard.md", "rule-evolution.md"]
     },
     {
       "id": "assets.project-visual-is-recognisable",
-      "version": "0.1.0",
+      "version": "0.2.0",
       "status": "trial",
       "dimension": "distinctiveness",
       "appliesWhen": "A project directory renders one representative visual per entry and the visitor must recognise which project it belongs to.",
@@ -60,10 +99,23 @@
       "impact": "The visitor sees a polished but meaningless image and cannot connect the card to the project it claims to represent.",
       "hypothesis": "Classify the visual by what it depicts, then route only the unrecognisable ones to human review; never let a model verdict decide on its own.",
       "changes": ["Classify the visual into brand mark, product-form render, interface screenshot, abstract mood image or text-only cover.", "Treat the model's classification as a lead, not a verdict; a reviewer confirms or overturns it.", "Judge emptiness by decoded-pixel statistics rather than byte-level entropy."],
-      "positiveCase": "Blog project directory, 24 entries audited 2026-10-29 on a local 4B VLM: 9 passed outright, 6 were flagged for human review, 3 failed low-level checks and 6 images failed to load. Confirmed true positives by eye include codex-manager (a shiba-inu sticker that identifies no product), museav and museav-mcp (abstract renders). Confirmed false positives include usage-statusline (a real colour-card render) and kyvault (a promo image whose caption names the tool), so the flag cannot be treated as a verdict.",
+      "positiveCase": "Blog project directory, 24 entries audited 2026-10-29 on a local 4B VLM: 9 passed outright, 6 were flagged for human review, 3 failed low-level checks and 6 images failed to load. Confirmed true positives by eye include codex-manager (a shiba-inu sticker that identifies no product), museav and museav-mcp (abstract renders). Confirmed false positives include usage-statusline (a real colour-card render) and kyvault (a promo image whose caption names the tool), so the flag cannot be treated as a verdict. Re-audited 2026-12-06 on the live build, 27 entries, each mark captured without its title: an independent reviewer classified 14 brand marks, 2 interface screenshots, 11 text-only covers and no abstract mood image. The abstract renders that motivated the rule are gone from this surface; what remains are generic two-character covers, and MUSE AV CLI and MUSE AV MCP share an identical 'MU' mark.",
       "counterexample": "A deliberate editorial or portfolio cover may legitimately prioritise atmosphere over legibility of the product; a reading-oriented site can ship an abstract visual without losing meaning. Product-form renders that omit any real interface can still be the correct choice for a tool that has no interface.",
       "verify": ["Same entry set, same build and same thumbnails across runs.", "A reviewer who has not seen the model's answer classifies each flagged image independently.", "Re-run the classification at least three times and confirm the category does not drift."],
-      "promotionEvidence": "Evidence currently covers 24 entries on one product surface with a single reviewer and no independent second reviewer, so the rule stays at trial. Needs cross-product checks and an independent reviewer before promotion.",
+      "promotionEvidence": "Evidence covers one product surface. An independent reviewer has now classified the current 27-entry set (2026-12-06), but the three-run drift check was not done and cross-product checks are still missing, so the rule stays at trial.",
+      "validation": [
+        {
+          "date": "2026-12-06",
+          "kind": "independent review (blind classification)",
+          "product": "webkubor.online /projects",
+          "environment": "live build, dark, 1440x900, 27 marks captured without titles",
+          "evidence": ["projects-desktop-1440", "F-mark-collision"],
+          "record": "ui-review-blog-2026-12-06.json (session artifact, ui-craft review: HOLD)",
+          "observation": "The reviewer had not seen the 2026-10-29 answers. With titles hidden, no mark allowed the reviewer to name a project; 18 gave no category at all and 9 gave only a rough category. The two marks that the earlier audit called false positives are now a real interface screenshot (statusline) and a letter logo (kyvault).",
+          "result": "Classification by what a visual depicts is feasible for an independent reviewer, and the earlier true positives no longer exist on this surface.",
+          "limits": "One product surface and one run; the entry set changed from 24 to 27 since the first audit, so the two rounds are not a like-for-like comparison."
+        }
+      ],
       "sources": ["frontend-review-standard.md", "rule-evolution.md", "blog audit-visuals.mjs"]
     }
   ]

@@ -4,6 +4,10 @@
 
 ## [Unreleased]
 
+### Added
+
+- 规则库补一轮真实页面验证证据：`typography.command-legibility`、`tokens.semantic-traceability`、`hierarchy.first-read-follows-task`、`assets.project-visual-is-recognisable` 各加一条 `validation` 记录并升到 0.2.0，状态不变（3 条 trial、1 条 proposed）。验证对象是 webkubor.online 线上构建（2026-12-06）；评审记录是会话产物 `ui-review-blog-2026-12-06.json`，`ui-craft review` 结论 HOLD。提出：owner（2026-12-06 拍板先做规则验证）｜关联：未建单
+
 ### Changed
 
 - 产品定义与迭代评审移出本仓：删除 `skills/product-iteration`，改用 [product-skills](https://github.com/webkubor/product-skills) 的 `product-iteration`（同名 skill，已迁入）与 `requirement-review`；README、`llms.txt` 与评审标准「产品设计契约」改为引用该仓。已安装旧 `product-iteration` 的 Agent 需从 product-skills 重新安装。提出：owner（2026-12-04 拍板）｜关联：webkubor/product-skills#1
