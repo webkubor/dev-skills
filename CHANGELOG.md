@@ -2,6 +2,12 @@
 
 各 skill 的功能变更记录在各自目录内：`skills/pr-contributor/CHANGELOG.md`、`skills/release-sync/CHANGELOG.md`。本文件只记集合仓层面的结构性变更。
 
+## [2.1.0] - 2026-12-15
+
+- 由 owner 反馈 CS 桌面端（`CortexOS Harness`）交互与空间布局问题并指示「以 CS 桌面端作实验田、沉淀回 `dev-skills` 基座」触发：
+  - `skills/ui-design` 新增 [references/desktop-workspace-layout.md](skills/ui-design/references/desktop-workspace-layout.md)，明确桌面工作台四条硬契约（首屏主区优先 + 次要大卡默认折叠、同页点选零跳顶、主从分栏同屏并排独立滚动、高频闭环直达一级导航）与 Playwright 几何/滚动门禁范式；同步更新 `skills/ui-design/SKILL.md` 与 `templates/DESIGN.md`。
+  - `ui-craft/docs/visual-rules.json` 新增两条带 `CortexOS Harness` 实测证据的 trial 规则：`layout.desktop-first-screen-workspace` 与 `interaction.same-page-selection-no-scroll-jump`；`ui-craft/docs/frontend-review-standard.md` 补齐桌面工作台附加交互检查。
+
 ## [2.0.0] - 2026-12-08
 
 - 并入 `webkubor/product-skills`（14 个产品 skill，v1.1.0）与 `webkubor/ui-craft`（4 个 UI skill + 可选 CLI），用 `git subtree` 保留两仓完整提交历史。owner 原话：「现在太散了」。
