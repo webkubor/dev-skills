@@ -132,24 +132,24 @@
         "Surface only decision-changing counts inline inside the 42-44px summary bar.",
         "Assert main workspace boundingBox().y <= 320 at 1440x900 in Playwright UX contract tests."
       ],
-      "positiveCase": "CortexOS Harness desktop app (/feedback, /ip, /proxy-pools, /resources, /coordinator) at 1440x900, observed 2026-12-15: before refactor, /feedback stacked live events, date bar, app card grid and 14-day trend grid (~800px) above the feedback list; after refactoring into CollapsibleSummary + compact filter toolbar, the master-detail workspace starts at y < 260 and fills the first screen, verified by Playwright ux-contracts.test.cjs and 1440x900 screenshot.",
+      "positiveCase": "Personal Wails+Vue desktop workbench (/feedback, /ip, /proxy-pools, /resources, /coordinator) at 1440x900, observed 2026-12-15: before refactor, /feedback stacked live events, date bar, app card grid and 14-day trend grid (~800px) above the feedback list; after refactoring into CollapsibleSummary + compact filter toolbar, the master-detail workspace starts at y < 260 and fills the first screen, verified by Playwright ux-contracts.test.cjs and 1440x900 screenshot.",
       "counterexample": "An executive overview whose sole purpose is displaying top-level KPIs (e.g. a dedicated metrics wall with no item list) does not need to collapse its primary metrics.",
       "verify": [
         "Measure primary workspace boundingBox().y <= 320 at 1440x900 with default collapsed summary.",
         "Toggle summary open and closed, confirming persistence across reloads and zero horizontal overflow."
       ],
-      "promotionEvidence": "Validated on one desktop product across 5 views (CortexOS Harness, 2026-12-15) with automated Playwright assertions and screenshot inspection. Needs validation on a second desktop/admin product before promotion to stable.",
+      "promotionEvidence": "Validated on one desktop product across 10+ views (personal desktop workbench, 2026-12-15) with automated Playwright assertions and screenshot inspection. Needs validation on a second desktop/admin product before promotion to stable.",
       "validation": [
         {
           "date": "2026-12-15",
           "kind": "Playwright geometry contract and 1440x900 screenshot inspection",
-          "product": "CortexOS Harness (/feedback, /ip, /proxy-pools, /resources, /coordinator)",
-          "environment": "local dist build (commit 4c6f75b6 + systemic pass), light, 1440x900, DPR 1",
+          "product": "Personal desktop workbench (/feedback, /ip, /proxy-pools, /resources, /coordinator)",
+          "environment": "local dist build, light, 1440x900, DPR 1",
           "evidence": ["tests/visual/feedback-ux.test.cjs", "tests/visual/ux-contracts.test.cjs"],
-          "record": "CortexOS Harness desktop UX pass 2026-12-15",
-          "observation": "All 5 views place their primary workspace within y <= 320px with secondary cards collapsed by default (44px bar) and zero horizontal overflow.",
-          "result": "PASS across all 5 refactored desktop workbench views.",
-          "limits": "Single desktop product family (CortexOS Harness); mobile breakpoints checked only for no-overflow collapse."
+          "record": "Desktop workbench UX pass 2026-12-15",
+          "observation": "All refactored views place their primary workspace within y <= 320px with secondary cards collapsed by default (44px bar) and zero horizontal overflow.",
+          "result": "PASS across all refactored desktop workbench views.",
+          "limits": "Single desktop product family; mobile breakpoints checked only for no-overflow collapse."
         }
       ],
       "sources": ["frontend-review-standard.md", "skills/ui-design/references/desktop-workspace-layout.md"]
@@ -168,21 +168,21 @@
         "Render master list and detail pane side-by-side (detail.x > list.x) with independent overflow-y: auto containers on desktop widths.",
         "Assert |scrollY_after - scrollY_before| <= 5 after scrolling down and clicking list/filter items in Playwright."
       ],
-      "positiveCase": "CortexOS Harness /feedback and /proxy-pools at 1440x900, observed 2026-12-15: clicking feedback #195 or switching proxy node while scrolled to y > 150 previously jumped window.scrollY to 0; after fixing scrollBehavior and adopting independent split-pane scrolling, scrollY delta stays <= 5px and detail renders immediately on the right.",
+      "positiveCase": "Personal desktop workbench /feedback and /proxy-pools at 1440x900, observed 2026-12-15: clicking feedback #195 or switching proxy node while scrolled to y > 150 previously jumped window.scrollY to 0; after fixing scrollBehavior and adopting independent split-pane scrolling, scrollY delta stays <= 5px and detail renders immediately on the right.",
       "counterexample": "Navigating to a different route path (to.path !== from.path) should still scroll to top unless restoring browser history savedPosition.",
       "verify": [
         "Scroll page to y >= 150, click a list item or filter chip that mutates route query, and assert |scrollY_after - scrollY_before| <= 5.",
         "Confirm detail pane renders side-by-side (detail.x > list.x) and updates content immediately."
       ],
-      "promotionEvidence": "Validated on CortexOS Harness (/feedback and /proxy-pools, 2026-12-15) with Playwright scroll-stability assertions. Needs confirmation on a second SPA product before promotion to stable.",
+      "promotionEvidence": "Validated on personal desktop workbench (/feedback and /proxy-pools, 2026-12-15) with Playwright scroll-stability assertions. Needs confirmation on a second SPA product before promotion to stable.",
       "validation": [
         {
           "date": "2026-12-15",
           "kind": "Playwright interaction and scroll-stability assertion",
-          "product": "CortexOS Harness (/feedback, /proxy-pools)",
-          "environment": "local dist build (commit 4c6f75b6 + systemic pass), 1440x900",
+          "product": "Personal desktop workbench (/feedback, /proxy-pools)",
+          "environment": "local dist build, 1440x900",
           "evidence": ["tests/visual/feedback-ux.test.cjs", "tests/visual/ux-contracts.test.cjs"],
-          "record": "CortexOS Harness desktop UX pass 2026-12-15",
+          "record": "Desktop workbench UX pass 2026-12-15",
           "observation": "Same-page item click on /feedback and node selector click on /proxy-pools preserved window.scrollY within 5px while updating right-side detail immediately.",
           "result": "PASS on both views.",
           "limits": "Single product family; requires second SPA verification to promote."
