@@ -2,6 +2,11 @@
 
 各 skill 的功能变更记录在各自目录内：`skills/pr-contributor/CHANGELOG.md`、`skills/release-sync/CHANGELOG.md`。本文件只记集合仓层面的结构性变更。
 
+## [2.2.0] - 2026-12-15
+
+- 由 owner 提出「让 AI 真正具备代码架构意识（类型、API、业务入口、复用工具包、高内聚低耦合、少写垃圾代码）」触发：
+  - 新增 `skills/architecture-hygiene`（v1.0.0）：固化动手前 3 问预检、仓库 80 行蓝图模板（`templates/ARCHITECTURE.template.md`）、零依赖可复用架构边界门禁测试（`templates/arch-guard.test.mjs`，拦截 UI 裸 fetch / 跨层引 db / 工具层反向依赖 / 超大文件）、跨项目三次复用沉淀与提交前减法复核。
+
 ## [2.1.0] - 2026-12-15
 
 - 由 owner 反馈桌面工作台交互与空间布局问题并指示「以桌面端作实验田、沉淀回 `dev-skills` 基座」触发：
