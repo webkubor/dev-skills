@@ -13,7 +13,7 @@ owner 2026-11-24 从视频里整理出这五套交互，明确说：
 ## 与参考源的关系
 
 - 本文件只规定「这套交互该是什么感觉、验收什么」。
-- 动效设计查 `gemini-frontend-design`，弹簧曲线和浏览器兼容性查 `modern-web-guidance`。
+- 按钮、卡片、选中态、主题切换和拖动可参考 [Liquid Glass 交互示例与验收要点](https://github.com/webkubor/dev-skills/blob/main/skills/gemini-frontend-design/references/owner-baseline.md#5-liquid-glass-交互参考)。浏览器支持与降级查 `modern-web-guidance`。
 - 任何参考源跟项目 DESIGN.md 冲突时，以项目 DESIGN.md 为准。
 - 不要因为「苹果这么做」就采用；要因为「owner 明确喜欢这个，且项目没反对」才采用。
 

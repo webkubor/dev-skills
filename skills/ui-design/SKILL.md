@@ -14,6 +14,8 @@ version: "1.0.0"
 
 **owner 的个人交互偏好**：涉及选中态（胶囊/滑块）、卡片悬停光效、强调边框流光、原位展开、底部图标停靠栏这几类交互时，先读 [owner-motion-preferences](references/owner-motion-preferences.md)。它写明每套交互「该是什么感觉 + 验收什么」。
 
+做按钮、卡片、选项卡、主题切换、拖动或原位展开时，参考 [Liquid Glass UI](https://liquidglass.onemorethink.dev/docs) 的交互手感。按[对应场景](https://github.com/webkubor/dev-skills/blob/main/skills/gemini-frontend-design/references/owner-baseline.md#5-liquid-glass-交互参考)选取反馈，保留项目原有风格。
+
 **桌面工作台与操作台空间契约**：做桌面 App（Wails/Electron/Tauri）或桌面优先的操作台/运维看板时，必须先读 [桌面工作台空间布局与交互契约](https://github.com/webkubor/dev-skills/blob/main/skills/ui-design/references/desktop-workspace-layout.md)，落实首屏主区优先、次要大卡默认折叠、主从左右并排独立滚动、同页点选零跳顶与 Playwright 几何/滚动门禁。
 
 它是 **owner 的偏好基线，不是全局标准**：项目自己的 DESIGN.md + tokens 永远优先；owner 明说了「苹果风从来不是标准」——任何设计流派（HIG / Material / 潮流风格）都只是**可选参考源**，不因为「某家这么做」就采用。偏好只在「项目没反对且该交互确实出现」时启用。

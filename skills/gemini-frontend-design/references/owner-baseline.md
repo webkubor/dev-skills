@@ -34,3 +34,17 @@
   - 关键按钮、代码块、导航链接零重叠遮挡（`getBoundingClientRect` 无交叉）；
   - 截图比例无拉伸，首屏层次清晰。
 - **线上真源核验**：部署后必须对**真实线上域名**执行一次请求/内容核验（确认不是推错了 GitHub Pages 而漏推 Cloudflare Pages/Workers），确保线上返回最新页面。
+
+## 5. Liquid Glass 交互参考
+
+[Liquid Glass UI](https://liquidglass.onemorethink.dev/docs) 是个人偏好的交互参考。官网、Web App、桌面端和可视化界面遇到相应控件时，先看对应示例，观察手指或指针动作与界面反馈的关系。沿用项目的 DESIGN.md、配色和组件。实色界面也可以借用这些动作，玻璃材质按需选用。
+
+| 场景 | 值得借鉴的反馈 | 验收重点 |
+|---|---|---|
+| [按钮](https://liquidglass.onemorethink.dev/docs/button)和[异步操作](https://liquidglass.onemorethink.dev/docs/action-button) | 悬停轻微放大，按下立即回应，松手回弹。提交时可让图标与按钮合拢，进入等待态。 | 移出取消后恢复，等待期间连续点击只提交一次，成功或失败都有明确反馈。 |
+| [卡片](https://liquidglass.onemorethink.dev/docs/card) | 用细边高光和局部折光区分前后层次。可点击卡片可配合轻微跟随光效。 | 正文保持清晰，指针移出后平滑复位，静态信息卡不暗示可以点击。 |
+| [选项卡](https://liquidglass.onemorethink.dev/docs/tabs)和[主题开关](https://liquidglass.onemorethink.dev/docs/switch) | 选中标记像透镜一样连续滑动，途中舒展，在目标位置收拢。 | 快速连点和中途反向时从当前位置接续，选中项、焦点与内容一致。 |
+| [滑杆](https://liquidglass.onemorethink.dev/docs/slider)和[滑动确认](https://liquidglass.onemorethink.dev/docs/slide-to-confirm) | 按住滑块时加宽，拖动时跟手。确认操作未达阈值就松手时回到起点。 | 中断或提前松手不触发确认，达到阈值只触发一次，键盘也能完成操作。 |
+| [原位展开](https://liquidglass.onemorethink.dev/docs/accordion)、[日期滚轮](https://liquidglass.onemorethink.dev/docs/date-reel)和[页面过渡](https://liquidglass.onemorethink.dev/docs/sweep) | 展开时保留触发点，滚轮松手后吸附到选项，页面过渡用于提示任务完成。 | 展开不跳页，滚轮停稳后显示值与提交值一致，转场不阻塞下一步。 |
+
+实现时优先复用项目现有组件与动效能力，按控件尺寸和输入方式调节回弹。引用示例无需安装组件库或引入 WebGL。用鼠标、触屏和键盘实测。开启“减少动态效果”时，省去追随、拉伸和回弹，保留焦点、选中和操作结果。
