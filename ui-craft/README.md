@@ -16,10 +16,20 @@
 </p>
 
 <p align="center">
-  <a href="README.en.md">English</a> · <a href="CHANGELOG.md">更新日志</a> · <a href="skills/ui-design/SKILL.md">主入口 skill</a>
+  <a href="README.en.md">English</a> · <a href="CHANGELOG.md">更新日志</a> · <a href="../skills/ui-design/SKILL.md">主入口 skill</a>
 </p>
 
 ---
+
+## Ripple · Liquid Glass 交互样例
+
+[下载单文件页面](https://raw.githubusercontent.com/webkubor/dev-skills/main/ui-craft/example/liquid-glass.html) · [查看源码](example/liquid-glass.html) · [手机视口截图](assets/ripple-390.jpg) · [首屏验收记录](example/ripple-review.json)
+
+把 HTML 存到本地后用浏览器打开。右上角可切换纯景模式，点击湖面会泛起涟漪。按播放听合成环境声，点底部切换四种声景。拖动面板上沿，观察山脊和水面如何沿玻璃边缘折射。双击上沿复位。键盘可用方向键移动，回车复位。声音和风景都在浏览器内生成。
+
+[![Ripple 桌面实测，夕阳下的湖面映入可拖动的玻璃播放器](assets/ripple-1440.jpg)](example/liquid-glass.html)
+
+**设计与验收分开。** `gemini-frontend-design` 负责创作，`frontend-e2e` 打开真实首屏并复核主操作。传统模板拼装、主次混乱、操作受阻、展示首页文字占主导，任何一项都判 `HOLD`。命令行工具按[验收报告](docs/review-cli.md)检查证据和结论。
 
 ## 整合的上游技能
 

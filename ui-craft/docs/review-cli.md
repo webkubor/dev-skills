@@ -1,9 +1,8 @@
 # 可执行的视觉评审报告
 
-`check` 校验声明的色对；`measure` 描述 CSS 分布；`review` 校验证据与评审闭环。
-三者回答不同的问题。`review` 不启动浏览器、不解析图片、不鉴别评审者是否真的看过图片，
-也不生成综合美感分数。`PASS` 的准确含义是：声明范围内证据记录完整，人工评审维度通过，
-没有未解决的 critical/major 问题。它不是“这个网站绝对漂亮”。
+`review` 只在声明范围内的首屏复核、七个评审维度和证据检查全部通过，且没有未解决的
+critical/major 问题时返回 `PASS`。评审者要实际打开截图并操作页面。命令不启动浏览器、
+不解析图片、不验证署名真伪，也不生成美感分数。
 
 ```bash
 ui-craft review --init ui-review.json
@@ -14,6 +13,52 @@ ui-craft review ui-review.json --json
 
 初始化返回 0；评估返回 0=PASS、1=HOLD、2=输入错误。初始化不覆盖现有文件。
 模板故意不填产品契约、目标版本、截图和判断，生成后评估必然 HOLD。
+
+在 ui-craft 目录运行 `node src/cli.js review example/ripple-review.json` 可复核 [Ripple 的完整记录](../example/ripple-review.json)。仓库测试另校验该示例 HTML 的 SHA-256 和截图文件，示例改动后要重新截图验收。
+
+## 逐张验收首屏
+
+在 `scope.pageTypes` 里按用户打开页面的目的标明每条路由的类型。展示首页和落地页用
+`showcase`，文档与连续阅读用 `reading`，查询、编辑等业务操作用 `task`。
+写在根路径的工作台也按实际任务分类。把分类理由写进 `scope.rationale`。
+
+每条路由、每个主题、每个宽度都要打开目标版本的首屏原图，检查未滚动时看到的内容，
+实测主要操作。在对应的 `reviewed` 截图记录上署名 `reviewer`，填写 `firstView`。
+初始状态默认叫 `default`，使用其他名称时将 `scope.entryState` 设为 `scope.states` 中的初始状态。
+其他状态和旧版本的截图不能代替首屏。旧版 `schemaVersion: 1` 报告仍可读取，缺分类或复核记录会返回 `HOLD`。
+
+下面示例只展示新增的字段，原有字段仍须填写。示例中的首页会被拦下。
+
+```json
+{
+  "scope": {
+    "pageTypes": { "/": "showcase", "/docs": "reading", "/app": "task" },
+    "entryState": "default"
+  },
+  "evidence": [{
+    "route": "/",
+    "state": "default",
+    "firstView": {
+      "layout": "purposeful",
+      "hierarchy": "clear",
+      "interaction": "usable",
+      "content": "text-heavy",
+      "basis": "390px 下标题和试听按钮清晰，点击可以播放。下方三段介绍占满余下首屏，滚动后才看到第一首作品。"
+    }
+  }]
+}
+```
+
+| 字段 | 通过条件 | 拦截条件 |
+|---|---|---|
+| `layout` | `purposeful` 构图围绕实际内容与任务 | `template` 沿用传统拼装套路，换掉品牌和文案仍能套给任何产品 |
+| `hierarchy` | `clear` 看得出首读对象与主次 | `confused` 关键对象被淹没，多个区域争夺注意力 |
+| `interaction` | `usable` 实测能完成主要操作 | `blocked` 关键操作被遮挡或任务无法继续 |
+| `content` | `focused` 首屏有明确主体，简洁原创的文字排版也可以成立 | `text-heavy` 文字占主导时直接拦截展示首页和落地页。阅读与业务页按阅读或操作任务验收 |
+| `basis` | 写出这张图里最先看到的对象、具体布局和操作结果 | 缺少依据或只填空白 |
+
+任一项缺失或被拦截，整份报告都返回 `HOLD`。同一张图的其他维度、其他首屏记录都无法抵消。
+文字是否占主导由评审者看实际画面判断，堆一张装饰图不会让满屏文案过关。
 
 ## 报告字段
 

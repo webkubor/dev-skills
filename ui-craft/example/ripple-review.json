@@ -1,0 +1,154 @@
+{
+  "schemaVersion": 1,
+  "contract": {
+    "product": "Ripple · 自然声景",
+    "user": "想直接试听和选择环境声的访客",
+    "job": "从湖畔、松林、海岸和夜雨中选一种声景，播放并调节音量。",
+    "primaryAction": "按玻璃圆钮播放，在底部切换声景。",
+    "firstRead": "湖畔落日、当前声景名与播放键",
+    "density": "简短场景名和图形控件，说明放在 README。",
+    "signature": "拖动透镜时按位置采样同一幅风景，场景切换同步更新音频和背景。",
+    "constraints": "离线单文件。播放需用户主动触发。支持减少动态效果和键盘。"
+  },
+  "scope": {
+    "revision": "sha256:2583186c4a8443c39a43f4e5a61f3a6173c7100dd7ff1119d2de6cc9bb29787b",
+    "routes": [
+      "/"
+    ],
+    "pageTypes": {
+      "/": "showcase"
+    },
+    "themes": [
+      "dusk"
+    ],
+    "widths": [
+      390,
+      1440
+    ],
+    "states": [
+      "default"
+    ],
+    "entryState": "default",
+    "rationale": "展示 Liquid Glass 交互的首页，按展示页复核。保留 Chrome 桌面和手机模拟视口初始截图。独立操作回归另测 320、667、820 和 1366 宽度。场景切换是播放状态变化。"
+  },
+  "evidence": [
+    {
+      "id": "view-1440",
+      "route": "/",
+      "theme": "dusk",
+      "state": "default",
+      "width": 1440,
+      "height": 900,
+      "revision": "sha256:2583186c4a8443c39a43f4e5a61f3a6173c7100dd7ff1119d2de6cc9bb29787b",
+      "screenshot": "../assets/ripple-1440.jpg",
+      "capturedAt": "2026-12-16T09:50:50+00:00",
+      "reviewer": "Codex (Chrome browser review)",
+      "observation": "左侧可见落日和湖面倒影，右侧玻璃面板放置标题、播放和音量，底部是独立的场景切换。",
+      "status": "reviewed",
+      "scrollWidth": 1440,
+      "firstView": {
+        "layout": "purposeful",
+        "hierarchy": "clear",
+        "interaction": "usable",
+        "content": "focused",
+        "basis": "第一眼看见夕阳和播放键。拖动时玻璃边缘折射山脊，按播放后听音通道有信号，切换场景后标题与声源一致。"
+      }
+    },
+    {
+      "id": "view-390",
+      "route": "/",
+      "theme": "dusk",
+      "state": "default",
+      "width": 390,
+      "height": 844,
+      "revision": "sha256:2583186c4a8443c39a43f4e5a61f3a6173c7100dd7ff1119d2de6cc9bb29787b",
+      "screenshot": "../assets/ripple-390.jpg",
+      "capturedAt": "2026-12-16T09:51:01+00:00",
+      "reviewer": "Codex (Chrome browser review)",
+      "observation": "竖屏把太阳留在面板上方，标题、圆形播放键和四个场景标签在首屏内完整出现。",
+      "status": "reviewed",
+      "scrollWidth": 390,
+      "firstView": {
+        "layout": "purposeful",
+        "hierarchy": "clear",
+        "interaction": "usable",
+        "content": "focused",
+        "basis": "上方画面在窄屏仍可辨认，播放键与底部切换没有重叠。模拟触屏验证播放、静音恢复、切换与定时。"
+      }
+    }
+  ],
+  "assessments": [
+    {
+      "dimension": "product-fit",
+      "status": "pass",
+      "evidenceIds": [
+        "view-1440",
+        "view-390"
+      ],
+      "observation": "打开即可选景与播放。",
+      "rationale": "音频信号随播放启动，暂停后音频上下文挂起。"
+    },
+    {
+      "dimension": "hierarchy",
+      "status": "pass",
+      "evidenceIds": [
+        "view-1440",
+        "view-390"
+      ],
+      "observation": "场景名和中央圆形播放键突出，切换栏靠下。",
+      "rationale": "主动作大于前后切换，次要的定时和纯景模式在顶栏。"
+    },
+    {
+      "dimension": "typography",
+      "status": "pass",
+      "evidenceIds": [
+        "view-1440",
+        "view-390"
+      ],
+      "observation": "中文场景名配小号英文副题，短标签在窄屏完整。",
+      "rationale": "首屏文字用于识别场景和操作，没有说明段落挤占体验。"
+    },
+    {
+      "dimension": "spacing-layout",
+      "status": "pass",
+      "evidenceIds": [
+        "view-1440",
+        "view-390"
+      ],
+      "observation": "桌面左右呼应，窄屏纵向组织，底部切换与播放器分离。",
+      "rationale": "实测页面无横向滚动。横屏另将场景选择放在左下角。"
+    },
+    {
+      "dimension": "color-tokens",
+      "status": "pass",
+      "evidenceIds": [
+        "view-1440",
+        "view-390"
+      ],
+      "observation": "白色控制图标在染色透镜上，暖色天空保留在面板外。",
+      "rationale": "高光沿边缘分布，玻璃中部压暗以便识别操作。"
+    },
+    {
+      "dimension": "components-states",
+      "status": "pass",
+      "evidenceIds": [
+        "view-1440",
+        "view-390"
+      ],
+      "observation": "播放与暂停图标互换，选中态随场景移动。",
+      "rationale": "反复切换、静音恢复、拖动、键盘复位和定时关闭已验证。"
+    },
+    {
+      "dimension": "distinctiveness",
+      "status": "pass",
+      "evidenceIds": [
+        "view-1440",
+        "view-390"
+      ],
+      "observation": "湖面与播放器共享同一幅程序绘制的景色。",
+      "rationale": "移动时按面板位置折射到不同的山脊和湖面，视觉反馈由真实操作产生。"
+    }
+  ],
+  "findings": [],
+  "iterations": []
+}

@@ -6,6 +6,8 @@
 
 ### Added
 
+- 维护者要求增加 Liquid Glass 交互样页并分开设计与验收。加入 Ripple 示例与截图。旧报告需要补页面分类和首屏判断依据才能通过 `review`。
+
 - 规则库补一轮真实页面验证证据：`typography.command-legibility`、`tokens.semantic-traceability`、`hierarchy.first-read-follows-task`、`assets.project-visual-is-recognisable` 各加一条 `validation` 记录并升到 0.2.0，状态不变（3 条 trial、1 条 proposed）。验证对象是 webkubor.online 线上构建（2026-12-06）；评审记录是会话产物 `ui-review-blog-2026-12-06.json`，`ui-craft review` 结论 HOLD。提出：owner（2026-12-06 拍板先做规则验证）｜关联：未建单
 
 ### Changed

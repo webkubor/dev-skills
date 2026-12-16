@@ -1,7 +1,7 @@
 ---
 name: frontend-e2e
-version: 0.2.0
-description: "需要跨页面或逐字段的验收矩阵时调用。日常交互在 ui-design 内复用项目测试。触发词：跨页验收、跨页面验收、逐字段验收、逐字段核对、浏览器回归、端到端验收、全链路验收、验收矩阵、多端回归。"
+version: 0.3.0
+description: "新建、改版和评审页面时独立验收首屏，同时负责跨页和逐字段验收。触发词：首屏验收、验收首页、首屏检查、视觉验收、页面验收、布局验收、跨页验收、跨页面验收、逐字段验收、逐字段核对、浏览器回归、端到端验收、全链路验收、验收矩阵、多端回归。"
 license: MIT
 category: software-development
 platforms: [macos, linux]
@@ -21,6 +21,12 @@ metadata:
 按项目约定与可观察结果判断。设计有意重叠时，实际检查可读性、焦点与点击命中。透明层拦截操作属于缺陷，视觉层叠本身不判失败。把审美偏好与阻断操作的问题分开记录。
 
 唯一入口：[ui-design](../ui-design/SKILL.md)；验收依据：[评审标准](https://github.com/webkubor/dev-skills/blob/main/ui-craft/docs/frontend-review-standard.md)。本方法逐区、逐字段、逐交互对照项目契约，产出通过项、差异与未验证项。
+
+## 单独验收首屏
+
+执行[首屏否决条件](https://github.com/webkubor/dev-skills/blob/main/ui-craft/docs/frontend-review-standard.md#首屏否决条件)。先打开目标版本的未滚动首屏原图，写下第一眼看到的对象、最想做的动作和布局为何适合当前内容。随后实际触发该动作，检查焦点、命中和可见结果。按每个路由、主题和目标宽度分别判断，不能用桌面端的通过覆盖手机端的失败。
+
+按[评审记录格式](https://github.com/webkubor/dev-skills/blob/main/ui-craft/docs/review-cli.md)记录页面类型与理由、截图、评审者、四项判断和观察依据。任一否决项或缺证据都记 HOLD。可用 `ui-craft review` 核查记录。若只交付还原，另报与原稿的一致性，原稿本身的问题独立列出。纯局部修复按实际影响复验，避免借验收扩展改版范围。
 
 ## 1. 定义环境与覆盖矩阵
 

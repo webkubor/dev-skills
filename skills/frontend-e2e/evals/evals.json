@@ -36,6 +36,30 @@
       "prompt": "只给订单服务做接口测试。",
       "should_trigger": false,
       "expected_output": "仅测服务端。"
+    },
+    {
+      "id": "template",
+      "prompt": "首屏验收，换个名字就能套给其他产品，功能都正常。",
+      "should_trigger": true,
+      "expected_output": "模板拼装单项否决。"
+    },
+    {
+      "id": "copy",
+      "prompt": "验收首页，十几行卖点挤掉了产品演示。",
+      "should_trigger": true,
+      "expected_output": "展示首页文字主导，判 HOLD。"
+    },
+    {
+      "id": "docs",
+      "prompt": "文档的首屏检查，正文占比大。",
+      "should_trigger": true,
+      "expected_output": "按阅读任务检查检索、层级和可读性。"
+    },
+    {
+      "id": "screen",
+      "prompt": "布局验收，电脑正常，手机主操作被遮挡。",
+      "should_trigger": true,
+      "expected_output": "单个目标宽度受阻即 HOLD。"
     }
   ]
 }

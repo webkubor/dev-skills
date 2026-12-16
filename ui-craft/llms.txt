@@ -4,9 +4,11 @@
 
 ui-craft 帮助 AI coding agent 做出更好的页面和组件。`ui-design` 是唯一入口：遵循项目已有设计规范，在无设计契约时建立方向与 tokens，在实现后检查真实截图并修复视觉问题。
 
+[Ripple 离线交互示例](example/liquid-glass.html)使用程序绘制的景色和合成环境声演示玻璃折射、拖动与切换。设计后由 frontend-e2e 独立做首屏验收。模板拼装、层级混乱、操作受阻、展示首页文字主导均判 HOLD。参见[验收记录](example/ripple-review.json)和[逐图判据](docs/review-cli.md)。
+
 ## 入口与取舍
 
-个人 UI 工作统一从 [ui-design](../skills/ui-design/SKILL.md) 进入。视觉与交互使用仓内的 [gemini-frontend-design](../skills/gemini-frontend-design/SKILL.md)，按稿还原用 ui-restore，跨页面验收用 frontend-e2e。每项能力只保留一个负责的 skill。效果不好就改或替换，不再使用就连同分发入口一起删除。分工见[流程表](docs/ui-design.md)。
+个人 UI 工作统一从 [ui-design](../skills/ui-design/SKILL.md) 进入。视觉与交互使用仓内的 [gemini-frontend-design](../skills/gemini-frontend-design/SKILL.md)，按稿还原用 ui-restore，首屏和跨页面验收用 frontend-e2e。每项能力只保留一个负责的 skill。效果不好就改或替换，不再使用就连同分发入口一起删除。分工见[流程表](docs/ui-design.md)。
 
 产品定义、需求判断和迭代评审不在本仓，使用 [product-skills](../docs/product.md) 的 `product-iteration` 与 `requirement-review`；ui-craft 负责之后的视觉、交互与实现。
 

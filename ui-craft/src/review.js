@@ -24,6 +24,7 @@ export function reviewTemplate() {
     },
     scope: {
       revision: '', routes: ['/'], themes: ['light', 'dark'], widths: [390, 768, 1280, 1600],
+      pageTypes: { '/': '' }, entryState: 'default',
       states: ['default'], rationale: 'Add changed interaction, empty, loading and error states; explain scope choices.',
     },
     evidence: [],
@@ -40,6 +41,7 @@ export function validateReview(input) {
   if (!input || input.schemaVersion !== REVIEW_VERSION) throw new Error('Unsupported review schemaVersion')
   const object = value => value !== null && typeof value === 'object' && !Array.isArray(value)
   if (!object(input.contract) || !object(input.scope)) throw new Error('contract and scope must be objects')
+  if (input.scope.pageTypes !== undefined && !object(input.scope.pageTypes)) throw new Error('scope.pageTypes must be an object')
   for (const [key, value] of Object.entries(input.contract)) {
     if (typeof value !== 'string') throw new Error(`contract.${key} must be a string`)
   }
@@ -65,9 +67,10 @@ export function validateReview(input) {
     for (const row of input[key]) requireText(row.id, `${key}.id`)
   }
   for (const row of input.evidence) {
-    for (const key of ['route', 'theme', 'state', 'screenshot', 'revision', 'reviewer', 'observation', 'capturedAt']) {
+    for (const key of ['route', 'theme', 'state', 'screenshot', 'revision', 'observation', 'capturedAt']) {
       requireText(row[key], `evidence.${row.id}.${key}`)
     }
+    if (row.firstView !== undefined && !object(row.firstView)) throw new Error(`evidence.${row.id}.firstView must be an object`)
     if (!Number.isInteger(row.width) || row.width < 1 || !Number.isInteger(row.height) || row.height < 1) {
       throw new Error(`evidence.${row.id} requires positive width and height`)
     }
@@ -105,6 +108,19 @@ export function validateReview(input) {
 }
 
 const sameContext = (a, b) => ['route', 'theme', 'state', 'width', 'height'].every(key => a[key] === b[key])
+const signed = row => row.status === 'reviewed' && filled(row.reviewer)
+
+function firstViewBlockers({ id, firstView }, pageType) {
+  const issues = []
+  if (!filled(firstView.basis)) issues.push('missing basis')
+  if (firstView.layout !== 'purposeful') issues.push('template or unverified layout')
+  if (firstView.hierarchy !== 'clear') issues.push('confused or unverified hierarchy')
+  if (firstView.interaction !== 'usable') issues.push('blocked or unverified interaction')
+  if (firstView.content === 'text-heavy') {
+    if (pageType === 'showcase') issues.push('text-heavy showcase')
+  } else if (firstView.content !== 'focused') issues.push('unverified content')
+  return issues.map(issue => `First view ${id}: ${issue}`)
+}
 
 /** 根据显式范围判证据完整性；审美结论来自有署名、有截图的人工 assessment。 */
 export function evaluateReview(input) {
@@ -115,13 +131,23 @@ export function evaluateReview(input) {
   }
   if (!filled(input.scope.rationale)) blockers.push('Explain the declared review scope')
   if (!filled(input.scope.revision)) blockers.push('Declare the target revision for this review')
+  const { pageTypes = {}, entryState = 'default', routes, themes, widths, states } = input.scope
+  if (!states.includes(entryState)) blockers.push('Declare the entry state in scope.states')
+  for (const route of routes) {
+    if (!['showcase', 'reading', 'task'].includes(pageTypes[route])) blockers.push(`Declare scope.pageTypes for ${route}: showcase, reading or task`)
+  }
   const reviewed = input.evidence.filter(row => row.status === 'reviewed' && row.revision === input.scope.revision)
+  for (const row of reviewed) if (!filled(row.reviewer)) blockers.push(`Missing reviewer: ${row.id}`)
   const missing = []
-  for (const route of input.scope.routes) for (const theme of input.scope.themes) {
-    for (const width of input.scope.widths) for (const state of input.scope.states) {
-      if (!reviewed.some(row => row.route === route && row.theme === theme && row.width === width && row.state === state)) {
-        missing.push({ route, theme, width, state })
+  for (const route of routes) for (const theme of themes) {
+    for (const width of widths) for (const state of states) {
+      const screens = reviewed.filter(row => row.route === route && row.theme === theme && row.width === width && row.state === state)
+      if (!screens.length) missing.push({ route, theme, width, state })
+      const views = screens.filter(row => row.firstView && signed(row))
+      if (state === entryState && !views.length) {
+        blockers.push(`Missing signed firstView: ${route} ${theme} ${width}px ${state}`)
       }
+      for (const view of views) blockers.push(...firstViewBlockers(view, pageTypes[route]))
     }
   }
   if (missing.length) blockers.push(`${missing.length} declared screen states lack reviewed screenshot evidence`)
@@ -138,7 +164,7 @@ export function evaluateReview(input) {
     const finding = input.findings.find(item => item.id === row.findingId)
     const valid = finding.evidenceIds.includes(row.before) && sameContext(before, after) &&
       before.revision !== after.revision && after.revision === input.scope.revision &&
-      before.status === 'reviewed' && after.status === 'reviewed' && row.guardsPassed && row.result === 'improved'
+      signed(before) && signed(after) && row.guardsPassed && row.result === 'improved'
     if (valid) verified.add(row.findingId)
     else blockers.push(`Iteration lacks comparable improvement evidence: ${row.id}`)
   }

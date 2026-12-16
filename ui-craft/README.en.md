@@ -6,6 +6,16 @@ Start with `ui-design` for both open-source and private projects. Explore origin
 
 [中文主说明](README.md) · [Main skill](../skills/ui-design/SKILL.md) · [Changelog](CHANGELOG.md)
 
+## Ripple · Liquid Glass demo
+
+[Download the standalone HTML](https://raw.githubusercontent.com/webkubor/dev-skills/main/ui-craft/example/liquid-glass.html) · [Source](example/liquid-glass.html) · [Mobile viewport](assets/ripple-390.jpg) · [Review evidence](example/ripple-review.json)
+
+Save the HTML and open it locally. Press play, switch soundscapes and drag the top handle to see the landscape refract. Use arrow keys to move the panel and Enter to reset. The browser generates both the landscape and the audio offline.
+
+[![Ripple in Chrome with a floating glass player at sunset](assets/ripple-1440.jpg)](example/liquid-glass.html)
+
+Design and acceptance are separate. After design, `frontend-e2e` checks the rendered first view and the primary interaction. Generic template layouts, confused hierarchy, blocked interactions and copy-dominated showcase homepages each trigger `HOLD`. The [review command](docs/review-cli.md) validates the evidence and recorded judgments.
+
 ## Integrated upstream skills
 
 The CLI coordinates independent skills. The first two are the foundation; load the others for their specific task. Upstream skill files are maintained externally. The setup command copies local skills into the consuming project and can clone the independent logo repository. Use the other upstream skills through the agent installation or the linked entry points.

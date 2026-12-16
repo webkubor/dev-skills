@@ -2,7 +2,7 @@
 
 所有个人项目的 UI 任务从 [ui-design](../../skills/ui-design/SKILL.md) 开始。视觉和交互设计用 `gemini-frontend-design`，浏览器能力与兼容策略用 `modern-web-guidance`。开源与私有项目都按意图选择路径。新建或改版可自主探索风格，借鉴参考时只保留指定特征。按稿还原对照原稿，局部修复保护周边体验，只评审时不改文件。跨页面复用的设计决定记在项目 DESIGN.md。
 
-外部任务按 [README 上游清单](../README.md#整合的上游技能)选择。新建品牌或重做 LOGO 交给 logo-brand-designer；已有标识的项目直接读取资产。日常视觉评审在 Gemini 设计流程内完成，项目要求的截图和浏览器工具优先。
+外部任务按 [README 上游清单](../README.md#整合的上游技能)选择。新建品牌或重做 LOGO 交给 logo-brand-designer；已有标识的项目直接读取资产。设计自查之后，由 frontend-e2e 独立验收首屏。项目要求的截图和浏览器工具优先。
 
 ## 本仓专项分工
 
@@ -10,7 +10,7 @@
 |---|---|
 | 设计页面视觉、布局、交互与动效 | [gemini-frontend-design](../../skills/gemini-frontend-design/SKILL.md) |
 | 根据现有稿件或网站还原页面 | ui-restore |
-| 验证跨页任务、字段与状态 | frontend-e2e |
+| 首屏验收、验证跨页任务、字段与状态 | frontend-e2e |
 
 ## 交付验收
 

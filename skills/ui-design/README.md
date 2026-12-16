@@ -23,4 +23,6 @@
 | [references/maintainability.md](references/maintainability.md) | DESIGN.md 与 tokens 的维护 |
 | [references/decision-visualization.md](references/decision-visualization.md) | 需要用户决策时的预览与交接参考 |
 
+设计完成后，由 `frontend-e2e` 按真实截图和操作独立验收首屏。查看 [Ripple 交互样例和实测截图](https://github.com/webkubor/dev-skills/blob/main/ui-craft/README.md)。
+
 任务路径和分工见 [docs/ui-design.md](../../ui-craft/docs/ui-design.md)。静态匹配之外另做[行为验收](evals/behavior.md)。

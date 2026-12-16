@@ -54,7 +54,11 @@ AI 找项目靠的是「用户怎么问」，不是项目自称是什么。所�
 |---|---|
 | [ui-design](./skills/ui-design/) | **UI 唯一入口**：从项目设计契约、方向和 tokens，到实现与验收 |
 | [ui-restore](./skills/ui-restore/) | 按 Figma、PRD 或截图还原页面，追踪视觉偏差根因 |
-| [frontend-e2e](./skills/frontend-e2e/) | 跨页面、逐字段的浏览器验收矩阵 |
+| [frontend-e2e](./skills/frontend-e2e/) | 首屏视觉与交互验收，跨页及逐字段复核 |
+
+[**Ripple · Liquid Glass 交互示例**](./ui-craft/README.md#ripple--liquid-glass-交互样例) · [单文件源码](./ui-craft/example/liquid-glass.html) · [手机视口](./ui-craft/assets/ripple-390.jpg)
+
+[![Ripple 桌面实测，拖动玻璃面板可观察湖面折射](./ui-craft/assets/ripple-1440.jpg)](./ui-craft/example/liquid-glass.html)
 
 配套的可选 CLI（配色对比度检查、computed style 采样、Vite 接线、评审记录校验）在 [`ui-craft/`](./ui-craft/)，说明见 [ui-craft/README.md](./ui-craft/README.md)。
 

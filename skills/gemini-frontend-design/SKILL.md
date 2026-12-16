@@ -6,7 +6,7 @@ metadata:
   author: Google Gemini
   origin: gemini-original
   adaptation: personal-design-guidance
-version: "1.1.0"
+version: "1.2.0"
 ---
 
 # Gemini Frontend Design
@@ -91,7 +91,9 @@ For open briefs, explore contrasting ideas before investing in polish. A photogr
 -   Choose controls by their behavior. For a comparison, two equally prominent paths may be right. For a destructive operation, distinguish the consequence, confirmation and escape route. Preserve keyboard access and accessible names.
 -   Preserve supplied wording when required. Otherwise choose language that matches the audience. A precise measurement may be the strongest headline for an expert audience. Test copy in context with real content and localization.
 
-## 5. Review the result
+## 5. Critique the design before independent acceptance
+
+For a showcase homepage, put the subject or experience on the first screen. Move long explanatory copy below it. A distinctive typographic composition can work with very few words. Challenge conventional scaffolding that could be reused unchanged for an unrelated product. After this design pass, use `frontend-e2e` for separate first-view acceptance against actual screenshots and interactions. A design rationale alone cannot clear that check.
 
 1. **Look before explaining.** Inspect the rendered result at relevant sizes and states. Name the first visible focus, the next available action and the point where attention gets lost. For a long page, check how the rhythm evolves below the fold. For a tool, follow a complete task.
 2. **Try to break it.** Use realistic long content, missing data, rapid input, focus navigation and alternative input methods as appropriate. Inspect intentional layering for readability and hit targets. Confirm movement can be reduced and that state changes remain clear.
