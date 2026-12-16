@@ -1,4 +1,4 @@
-开放源码项目的 UI 设计使用 `gemini-frontend-design` 统一视觉和交互，使用 `modern-web-guidance` 选择浏览器能力、核对兼容性和降级方式。
+个人开源与私有项目从 `ui-design` 进入。新建与改版可用 `gemini-frontend-design` 自主探索，按稿还原用 `ui-restore`，局部修复和只读评审按任务范围执行。浏览器兼容和降级查 `modern-web-guidance`。
 
 <h1 align="center">✳️ ui-craft</h1>
 

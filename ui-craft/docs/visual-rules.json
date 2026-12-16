@@ -120,23 +120,22 @@
     },
     {
       "id": "layout.desktop-first-screen-workspace",
-      "version": "0.1.0",
+      "version": "1.0.0",
       "status": "trial",
       "dimension": "hierarchy",
-      "appliesWhen": "A desktop workbench, admin console or operational dashboard presents a primary list, conversation or table alongside summary KPI cards or trend panels.",
+      "appliesWhen": "A frequently used list or workspace is the primary task and secondary summaries displace it.",
       "observation": "Uncollapsible KPI grids, trend charts and explanatory cards stack 600-900px above the primary workspace, pushing the list/detail below the fold at 1440x900.",
       "impact": "The user must scroll past secondary summaries on every visit before reaching the operational list or taking action.",
-      "hypothesis": "Collapse secondary summary cards and trend panels into a single-row persistent disclosure bar (<= 44px) by default so the primary workspace starts at y <= 320px.",
+      "hypothesis": "Giving the primary task more room can shorten the path to action. Keep decision-critical information visible.",
       "changes": [
-        "Wrap secondary KPI cards, trend grids and explanatory notices in a shared CollapsibleSummary disclosure bar (default collapsed, state persisted in localStorage).",
-        "Surface only decision-changing counts inline inside the 42-44px summary bar.",
-        "Assert main workspace boundingBox().y <= 320 at 1440x900 in Playwright UX contract tests."
+        "Compare the existing view with a compact, relocated or collapsible summary.",
+        "Keep alerts and decision-critical metrics reachable in every state."
       ],
       "positiveCase": "Personal Wails+Vue desktop workbench (/feedback, /ip, /proxy-pools, /resources, /coordinator) at 1440x900, observed 2026-12-15: before refactor, /feedback stacked live events, date bar, app card grid and 14-day trend grid (~800px) above the feedback list; after refactoring into CollapsibleSummary + compact filter toolbar, the master-detail workspace starts at y < 260 and fills the first screen, verified by Playwright ux-contracts.test.cjs and 1440x900 screenshot.",
-      "counterexample": "An executive overview whose sole purpose is displaying top-level KPIs (e.g. a dedicated metrics wall with no item list) does not need to collapse its primary metrics.",
+      "counterexample": "On an incident dashboard the trend chart and alerts may be the main task even when a detail list is present.",
       "verify": [
-        "Measure primary workspace boundingBox().y <= 320 at 1440x900 with default collapsed summary.",
-        "Toggle summary open and closed, confirming persistence across reloads and zero horizontal overflow."
+        "At supported window sizes, compare how users find a real item and reach its action. Use fixed thresholds only when the project defines them.",
+        "If a disclosure is used, verify keyboard access, important signals and the intended state on return."
       ],
       "promotionEvidence": "Validated on one desktop product across 10+ views (personal desktop workbench, 2026-12-15) with automated Playwright assertions and screenshot inspection. Needs validation on a second desktop/admin product before promotion to stable.",
       "validation": [
@@ -156,23 +155,22 @@
     },
     {
       "id": "interaction.same-page-selection-no-scroll-jump",
-      "version": "0.1.0",
+      "version": "1.0.0",
       "status": "trial",
       "dimension": "interaction",
       "appliesWhen": "A master-detail or filterable view updates URL query parameters or selects an item while staying on the same route.",
       "observation": "Clicking an item in a list or toggling a filter calls router.replace({ query }) and triggers a naive scrollBehavior: () => ({ top: 0 }), yanking window.scrollY back to 0 and hiding the clicked item and detail.",
       "impact": "Users lose their reading/scanning position on every click and perceive the interface as broken.",
-      "hypothesis": "Return false from router scrollBehavior whenever to.path === from.path, pair list and detail side-by-side with independent scroll containers, and reset only the detail pane's internal scrollTop.",
+      "hypothesis": "Preserve the reading anchor on selection and restore useful focus when returning from detail.",
       "changes": [
-        "Update SPA router scrollBehavior to preserve scroll position on same-path query updates (if (to.path === from.path) return false).",
-        "Render master list and detail pane side-by-side (detail.x > list.x) with independent overflow-y: auto containers on desktop widths.",
-        "Assert |scrollY_after - scrollY_before| <= 5 after scrolling down and clicking list/filter items in Playwright."
+        "Check router and scroll-container behavior on selection.",
+        "Use split panes, an overlay or a separate view according to the task and available space."
       ],
       "positiveCase": "Personal desktop workbench /feedback and /proxy-pools at 1440x900, observed 2026-12-15: clicking feedback #195 or switching proxy node while scrolled to y > 150 previously jumped window.scrollY to 0; after fixing scrollBehavior and adopting independent split-pane scrolling, scrollY delta stays <= 5px and detail renders immediately on the right.",
-      "counterexample": "Navigating to a different route path (to.path !== from.path) should still scroll to top unless restoring browser history savedPosition.",
+      "counterexample": "Filters can remove the current item. An intentional move to the new results with clear focus can be appropriate.",
       "verify": [
-        "Scroll page to y >= 150, click a list item or filter chip that mutates route query, and assert |scrollY_after - scrollY_before| <= 5.",
-        "Confirm detail pane renders side-by-side (detail.x > list.x) and updates content immediately."
+        "Start midway through a list. Select a result, inspect details and return. Check selection, reading position and focus.",
+        "Repeat after filtering and at zoom. Check actual usability and any project-specific geometry contracts."
       ],
       "promotionEvidence": "Validated on personal desktop workbench (/feedback and /proxy-pools, 2026-12-15) with Playwright scroll-stability assertions. Needs confirmation on a second SPA product before promotion to stable.",
       "validation": [

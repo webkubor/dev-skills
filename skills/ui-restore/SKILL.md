@@ -1,11 +1,13 @@
 ---
 name: ui-restore
-version: 1.0.0
-description: "从 Figma、PRD 原图、验收截图或现有页面还原 UI、定位视觉缺陷。固定参考和渲染条件，截图与 computed style 双证据，追踪 token/选择器根因，最小修复并验证影响面。触发：还原设计稿、1:1、像素对齐、原图对比、UI 样式修复。"
+version: 1.1.0
+description: "从 Figma、PRD 原图、验收截图或现有页面还原 UI、定位视觉缺陷。固定参考和渲染条件，截图与 computed style 双证据，追踪 token/选择器根因，最小修复并验证影响面。触发词：还原设计稿、照图还原、还原出来、像素对齐、原图对比、还原界面、界面还原、样式修复、对照原稿、按稿还原。"
 license: MIT
 ---
 
 # UI 还原与视觉缺陷修复
+
+先区分借鉴与复刻。只借手感或气质时回到 `ui-design` 自主设计。明确还原时保留原稿有意的叠放、留白、比例和不对称，只补未定义状态。发现点击受阻、内容不可读等问题时单列实际影响，在授权范围内最小修复。只要求对比时提供证据，不改文件。
 
 唯一入口是 [ui-design](../ui-design/SKILL.md)，判定遵循[评审标准](https://github.com/webkubor/dev-skills/blob/main/ui-craft/docs/frontend-review-standard.md)。本 skill 是通用工程方法，不为项目指定固定视觉风格。
 

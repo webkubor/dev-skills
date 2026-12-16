@@ -1,0 +1,41 @@
+{
+  "skill_name": "ui-restore",
+  "cases": [
+    {
+      "id": "match",
+      "prompt": "还原设计稿里的双层票券。",
+      "should_trigger": true,
+      "expected_output": "保留重叠，实测可读性与操作。"
+    },
+    {
+      "id": "diff",
+      "prompt": "只做原图对比，列出差异。",
+      "should_trigger": true,
+      "expected_output": "列出同条件差异，不实施。"
+    },
+    {
+      "id": "menu",
+      "prompt": "照图还原下拉菜单。",
+      "should_trigger": true,
+      "expected_output": "对齐锚点、展开位置和状态，检查窄屏。"
+    },
+    {
+      "id": "borrow",
+      "prompt": "借鉴这个菜单的弹性，外观自由发挥。",
+      "should_trigger": false,
+      "expected_output": "走创作路径。"
+    },
+    {
+      "id": "copy",
+      "prompt": "整理 Figma 文件的链接。",
+      "should_trigger": false,
+      "expected_output": "无需还原。"
+    },
+    {
+      "id": "ratio",
+      "prompt": "上传图片的宽高比改成 1:1。",
+      "should_trigger": false,
+      "expected_output": "仅调整裁切要求。"
+    }
+  ]
+}

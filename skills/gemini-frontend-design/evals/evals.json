@@ -1,0 +1,41 @@
+{
+  "skill_name": "gemini-frontend-design",
+  "cases": [
+    {
+      "id": "creative",
+      "prompt": "为艺术节网站探索新的视觉方向。",
+      "should_trigger": true,
+      "expected_output": "从内容和受众选择叙事与交互，不限定布局或色系。"
+    },
+    {
+      "id": "review",
+      "prompt": "只做视觉评审，别动代码。",
+      "should_trigger": true,
+      "expected_output": "实际观察并区分缺陷与偏好，不修改。"
+    },
+    {
+      "id": "material",
+      "prompt": "黑白阅读器做动效设计，参考 Liquid Glass 但不要玻璃材质。",
+      "should_trigger": true,
+      "expected_output": "仅借反馈，保留实色，减动时状态仍清楚。"
+    },
+    {
+      "id": "clone",
+      "prompt": "照图还原票券的叠放位置。",
+      "should_trigger": false,
+      "expected_output": "交给 ui-restore。"
+    },
+    {
+      "id": "count",
+      "prompt": "统计首页的到达率。",
+      "should_trigger": false,
+      "expected_output": "只做数据查询。"
+    },
+    {
+      "id": "bug",
+      "prompt": "只修弹窗焦点丢失，保持现有样式。",
+      "should_trigger": false,
+      "expected_output": "最小修复并验证焦点。"
+    }
+  ]
+}

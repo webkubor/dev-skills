@@ -1,25 +1,38 @@
 ---
 name: ui-design
-description: 项目 UI 设计入口。所有官网、Web App 与可视化界面的设计统一使用 `gemini-frontend-design`（含 `owner-baseline.md`）统一视觉和交互，使用 `modern-web-guidance` 选择浏览器能力、核对兼容性和降级方式。
-version: "1.0.0"
+description: "个人全局界面设计入口，覆盖开源与私有项目的官网、桌面应用、控制台和可视化界面。用于新建、改版、按稿还原、视觉评审和交互优化。纯内容替换、数据查询、接口维护跳过。触发词：UI设计、界面设计、网页设计、页面布局、页面太丑、定价卡片组件、做一个官网、设计官网、设计产品、设计这个产品、设计落地页、设计控制台、设计工作台、设计系统、照图还原、还原出来、还原设计稿、视觉评审、评审一下这个页面、交互优化、动效设计、首屏改成、把主题切换、主题切换动效、杂志的排版、设计作品集、设计按钮、视觉方向、网站改版、优化布局、界面改版、页面改版、风格探索、排版设计、设计评审、优化交互、视觉改版、调整布局。"
+version: "1.1.0"
 ---
 
-# 项目 UI 设计
+# 个人全局界面设计
 
-1. **先看 LOGO。** 新建或重做标志时调用独立的 `logo-brand-designer`。找到项目实际使用的标志和对应品牌规范。已有正式主色就沿用；标志为单色或有多个颜色时，先查品牌定义。个人站可用头像作标识，主题色可独立依据内容和作者的参考来定。
-2. **把主题色落到项目 tokens。** 从品牌主色建立色阶，为背景、文字、主操作、选中和焦点分配用途，补齐中性色与成功、警告、错误色。检查实际前景与背景组合的对比度，复用已有 token 名称。
-3. **整套设计一起定。** 加载本地唯一规范源 `gemini-frontend-design`（及其 `references/owner-baseline.md`），以用户参考和前两步确定的品牌为输入（若未安装则运行 `dev-skills/install.sh gemini-frontend-design`）。先定 `DESIGN.md` 与所有页面共用的字体层级、间距、材质、控件状态和动效，再用真实内容贯通一条跨页路径。在桌面和手机上点过这条路径，确认整套方向后推广到其余页面。
+关键词只提示可能相关的任务。先判断用户希望改变的结果。只有要改变或评价界面时才进入设计流程。仅替换公司名、查询落地页转化、整理 Figma 链接、修复接口超时，沿用各自的工作流程。即使提到了页面，也只验证改动的实际影响。
 
-4. **用 modern-web-guidance 做实现决策。** 按[上游安装说明](https://github.com/GoogleChrome/modern-web-guidance)运行 `npx modern-web-guidance@latest install`。涉及 CSS、动画或浏览器 API 时，按功能用英文查询并读取相关指南，核对目标设备支持和回退，然后在实际页面验证。
+## 选择任务路径
 
-**owner 的个人交互偏好**：涉及选中态（胶囊/滑块）、卡片悬停光效、强调边框流光、原位展开、底部图标停靠栏这几类交互时，先读 [owner-motion-preferences](references/owner-motion-preferences.md)。它写明每套交互「该是什么感觉 + 验收什么」。
+| 用户意图 | 执行方式 | 怎样判断做对了 |
+|---|---|---|
+| 自由创作或重新设计 | 读项目约定和真实内容，结合 `gemini-frontend-design` 选择方向。方向开放且代价合适时，比较两三种构图、叙事或操作方式，自主选优实现。 | 人能理解产品或完成目标，视觉有辨识度，重要选择能从内容、受众或场景解释。 |
+| 指定风格或借鉴参考 | 分清用户要沿用的是手感、构图、品牌、密度还是完整效果。锁定明确要求，其余部分自由发挥。 | 借鉴的特征在使用中可感知，其他场景不会被同一风格绑住。 |
+| 按稿还原 | 调用 `ui-restore`，固定对照稿、视口、语言、内容和状态。只在未定义处补全。 | 同条件对照真实截图、布局和交互差异。忠实保留有意的不对称、叠层和细节。 |
+| 局部修复 | 复现问题，查现有组件、样式来源和受影响的使用方，做最小有效修复。 | 原问题消失，相邻状态和共享组件无回退。无需重定品牌、重做整站或另起多套设计。 |
+| 只评审 | 按需参考 `gemini-frontend-design` 的评审方法，观察真实界面，按影响排序，写清哪一步受阻、原因和可验证的改法。 | 分开报告功能缺陷、视觉建议和未观察项。保持文件和发布状态不变。 |
 
-做按钮、卡片、选项卡、主题切换、拖动或原位展开时，参考 [Liquid Glass UI](https://liquidglass.onemorethink.dev/docs) 的交互手感。按[对应场景](https://github.com/webkubor/dev-skills/blob/main/skills/gemini-frontend-design/references/owner-baseline.md#5-liquid-glass-交互参考)选取反馈，保留项目原有风格。
+## 怎样取舍
 
-**桌面工作台与操作台空间契约**：做桌面 App（Wails/Electron/Tauri）或桌面优先的操作台/运维看板时，必须先读 [桌面工作台空间布局与交互契约](https://github.com/webkubor/dev-skills/blob/main/skills/ui-design/references/desktop-workspace-layout.md)，落实首屏主区优先、次要大卡默认折叠、主从左右并排独立滚动、同页点选零跳顶与 Playwright 几何/滚动门禁。
+- **先守住范围。** 用户明确要求、项目既有设计约定和真实功能是依据。用户要求改版时，保留仍适用的品牌与交互约定，在授权范围内更新其余部分。只做官网时，即使产品界面粗糙也不修改产品本体。
+- **保护使用结果。** 信息真实、关键内容可读、操作可达、焦点可见、状态可辨、反馈及时。把这些和项目已有的无障碍、性能要求一起验收。路径、尺寸或风格偏离参考，先检查实际影响。
+- **给创作留空间。** AI 自主决定构图、色彩、字体、材质、密度、动效和实现方式。项目允许时可组合多种参考、反用惯例或完全自创。个人偏好可采用、调整或舍弃。日常可逆选择直接做，用户要求看方案时再展示备选。
 
-它是 **owner 的偏好基线，不是全局标准**：项目自己的 DESIGN.md + tokens 永远优先；owner 明说了「苹果风从来不是标准」——任何设计流派（HIG / Material / 潮流风格）都只是**可选参考源**，不因为「某家这么做」就采用。偏好只在「项目没反对且该交互确实出现」时启用。
+## 按需读取
 
-个人 UI 任务统一从这里进入。按[本地职责表](https://github.com/webkubor/dev-skills/blob/main/ui-craft/docs/ui-design.md)和[上游清单](https://github.com/webkubor/dev-skills/blob/main/ui-craft/README.md#整合的上游技能)选择专项工具；同一职责只调用一个 skill。
+- 新建或大改时读本地 `gemini-frontend-design` 及其 [个人设计基线](https://github.com/webkubor/dev-skills/blob/main/skills/gemini-frontend-design/references/owner-baseline.md)。缺少本地技能时查[同仓入口](https://github.com/webkubor/dev-skills/blob/main/skills/gemini-frontend-design/SKILL.md)。本地和网络都不可用时按现有项目规范继续，注明参考缺失。
+- 沿用真实标识与品牌规范，使用项目已有的语义色，检查背景、文字、焦点与状态的实际对比。新建或重做标志时调用 `logo-brand-designer`。展示业务数据时查[数据来源](references/data-binding.md)。方向开放时参考[差异化方法](references/differentiation.md)。新建或大改设计系统时，把需要跨页面复用的选择记入项目 DESIGN.md 和现有样式变量。
+- 设计按钮、卡片、选项卡、主题切换、拖动或展开时，可借鉴 [Liquid Glass UI](https://liquidglass.onemorethink.dev/docs) 和[个人动效偏好](references/owner-motion-preferences.md)。可以只借反馈节奏。静态方案更合适时，保留清晰的状态变化即可。
+- 桌面应用、控制台和运维看板看[工作台布局](references/desktop-workspace-layout.md)。公开页面需要搜索或 GEO 时看[内容结构](references/geo.md)。遇到浏览器兼容性和降级决策时查 `modern-web-guidance`，优先使用已安装版本。
 
-交付时分别检查[样式与阶段截图](https://github.com/webkubor/dev-skills/blob/main/ui-craft/docs/frontend-review-standard.md)和[工程交付项](https://github.com/webkubor/dev-skills/blob/main/ui-craft/docs/frontend-engineering-methods.md)，按仓库可见性选择开源质检。
+## 实现后复看
+
+用真实内容走关键任务，按改动影响选择设备、窗口宽度、输入方式和状态。全站改版看首屏、下屏和跨页衔接。局部改动看触发问题的条件和相邻边界。跨页或逐字段验收交给 `frontend-e2e`。
+
+再看一次实际渲染。第一眼看到了什么？最想做的动作找得到吗？换掉品牌名后还像这个产品吗？挑影响最大的具体问题，修复后同条件复查。只有偏好差异时保留更贴合产品的一版，避免反复打磨。交付时按需查[视觉评审](https://github.com/webkubor/dev-skills/blob/main/ui-craft/docs/frontend-review-standard.md)和[工程交付](https://github.com/webkubor/dev-skills/blob/main/ui-craft/docs/frontend-engineering-methods.md)。如实说明实测范围。

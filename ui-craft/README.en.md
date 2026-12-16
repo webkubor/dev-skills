@@ -1,4 +1,4 @@
-Use `gemini-frontend-design` for visual and interaction design and `modern-web-guidance` for web platform implementation and browser support.
+Start with `ui-design` for both open-source and private projects. Explore original designs with `gemini-frontend-design`, match supplied designs with `ui-restore`, and keep fixes and read-only reviews in scope. Consult `modern-web-guidance` for browser support and fallbacks.
 
 # ui-craft
 

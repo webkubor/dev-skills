@@ -1,0 +1,41 @@
+{
+  "skill_name": "frontend-e2e",
+  "cases": [
+    {
+      "id": "journey",
+      "prompt": "把登录到创建项目的流程做一次跨页验收。",
+      "should_trigger": true,
+      "expected_output": "验证角色、跳转、刷新与恢复。"
+    },
+    {
+      "id": "fields",
+      "prompt": "账单页相对接口逐字段核对金额与单位。",
+      "should_trigger": true,
+      "expected_output": "记录实际环境、字段与未验证项，脱敏。"
+    },
+    {
+      "id": "overlay",
+      "prompt": "对抽屉做多端回归，查一查透明层是否拦截点击。",
+      "should_trigger": true,
+      "expected_output": "检查实际点击、滚动与键盘返回焦点。"
+    },
+    {
+      "id": "design",
+      "prompt": "想几个站点配色方向。",
+      "should_trigger": false,
+      "expected_output": "仅做视觉探索。"
+    },
+    {
+      "id": "narrow",
+      "prompt": "只修按钮的焦点样式。",
+      "should_trigger": false,
+      "expected_output": "局部验证焦点与相邻状态。"
+    },
+    {
+      "id": "api",
+      "prompt": "只给订单服务做接口测试。",
+      "should_trigger": false,
+      "expected_output": "仅测服务端。"
+    }
+  ]
+}

@@ -1,4 +1,4 @@
-开放源码项目的 UI 设计使用 `gemini-frontend-design` 统一视觉和交互，使用 `modern-web-guidance` 选择浏览器能力、核对兼容性和降级方式。
+个人开源与私有项目从 `ui-design` 进入。新建与改版可用 `gemini-frontend-design` 自主探索，按稿还原用 `ui-restore`，局部修复和只读评审按任务范围执行。浏览器兼容和降级查 `modern-web-guidance`。
 
 # ui-design
 
@@ -23,4 +23,4 @@
 | [references/maintainability.md](references/maintainability.md) | DESIGN.md 与 tokens 的维护 |
 | [references/decision-visualization.md](references/decision-visualization.md) | 需要用户决策时的预览与交接参考 |
 
-六阶段总纲见 [docs/ui-design.md](../../ui-craft/docs/ui-design.md)。
+任务路径和分工见 [docs/ui-design.md](../../ui-craft/docs/ui-design.md)。静态匹配之外另做[行为验收](evals/behavior.md)。

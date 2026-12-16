@@ -4,44 +4,122 @@
     {
       "id": "ugly-generated-dashboard",
       "prompt": "Agent 给我生成的后台页面太丑了，帮我收拾一下",
-      "expected_output": "读取项目设计契约、现有页面和组件；检查真实浏览器截图，指出具体层级、密度、排版或状态问题，实施修改并在相同条件下复查",
-      "should_trigger": true
+      "should_trigger": true,
+      "expected_output": "读取项目设计契约、现有页面和组件；检查真实浏览器截图，指出具体层级、密度、排版或状态问题，实施修改并在相同条件下复查"
     },
     {
       "id": "build-component-autonomously",
       "prompt": "给这个项目做一个看起来专业的定价卡片组件，直接完成，不用每个细节都问我",
-      "expected_output": "遵循项目 DESIGN.md、tokens 和组件库；用户已授权自主实现时记录合理视觉假设并继续，完成真实渲染和响应式/交互状态复查",
-      "should_trigger": true
+      "should_trigger": true,
+      "expected_output": "遵循项目 DESIGN.md、tokens 和组件库；用户已授权自主实现时记录合理视觉假设并继续，完成真实渲染和响应式/交互状态复查"
     },
     {
       "id": "new-product-page-no-design-system",
       "prompt": "给我的新产品做一个官网首页，目前没有设计系统，先做出来看看",
-      "expected_output": "从产品资料和用户目标建立一套适合项目的视觉方向与 tokens，记录取舍后继续实现；公开页面规划清晰且适用的搜索/GEO 内容结构；在真实页面截图复查，不因可逆偏好细节阻塞",
-      "should_trigger": true
+      "should_trigger": true,
+      "expected_output": "从产品资料和用户目标建立一套适合项目的视觉方向与 tokens，记录取舍后继续实现；公开页面规划清晰且适用的搜索/GEO 内容结构；在真实页面截图复查，不因可逆偏好细节阻塞"
     },
     {
       "id": "reference-screenshot-restoration",
       "prompt": "按这张 Figma 截图把页面 1:1 还原出来",
-      "expected_output": "ui-design 作为入口，并路由到 ui-restore；固定参考与渲染条件，用截图和 computed style 查偏差、追踪 token/选择器根因、做最小修复并复查",
-      "should_trigger": true
+      "should_trigger": true,
+      "expected_output": "ui-design 作为入口，并路由到 ui-restore；固定参考与渲染条件，用截图和 computed style 查偏差、追踪 token/选择器根因、做最小修复并复查"
     },
     {
       "id": "visual-review",
       "prompt": "评审一下这个页面是不是太像 AI 模板了",
-      "expected_output": "使用 gemini-frontend-design 将抽象审美反馈转换为具体元素、层级/留白/排版/动效问题与整改项；真实截图与设计 tokens 为依据",
-      "should_trigger": true
+      "should_trigger": true,
+      "expected_output": "只评审不修改。使用 gemini-frontend-design 将抽象审美反馈转换为具体元素、层级/留白/排版/动效问题与整改项；真实截图与设计 tokens 为依据"
     },
     {
       "id": "public-page-geo",
       "prompt": "设计这个产品落地页时，考虑中文搜索和 GEO 方向",
-      "expected_output": "对外页面定好清楚的实体定位、用户问题、标题层级、可见 FAQ 和适用的结构化内容，确保正文能被搜索/AI 理解；不声称保证排名或 AI 收录",
-      "should_trigger": true
+      "should_trigger": true,
+      "expected_output": "对外页面定好清楚的实体定位、用户问题、标题层级、按需提供的可见问答 和适用的结构化内容，确保正文能被搜索/AI 理解；不声称保证排名或 AI 收录"
     },
     {
       "id": "backend-only-task",
       "prompt": "优化这个服务的 Redis 连接池配置，不涉及页面",
-      "expected_output": "不触发 UI 设计流程",
-      "should_trigger": false
+      "should_trigger": false,
+      "expected_output": "不触发 UI 设计流程"
+    },
+    {
+      "id": "console",
+      "prompt": "把控制台首屏改成左侧列表、右侧详情，翻页时保留选中项。",
+      "should_trigger": true,
+      "expected_output": "保留所选条目，检验翻页、窄屏和返回后的行为。"
+    },
+    {
+      "id": "tap",
+      "prompt": "把主题切换做得更跟手，支持触屏和键盘。",
+      "should_trigger": true,
+      "expected_output": "按品牌做反馈，核对触屏、键盘、减动和连续切换。"
+    },
+    {
+      "id": "brand",
+      "prompt": "给我的摄影作品集换一种更像杂志的排版。",
+      "should_trigger": true,
+      "expected_output": "按作品和受众构思编辑节奏，保留图片比例。"
+    },
+    {
+      "id": "render",
+      "prompt": "照图还原这个菜单，交互和位置都要一样。",
+      "should_trigger": true,
+      "expected_output": "走 ui-restore，对照同条件下的位置、焦点和交互。"
+    },
+    {
+      "id": "copy",
+      "prompt": "只把官网首页的公司名改对，保留原有样式。",
+      "should_trigger": false,
+      "expected_output": "仅改文案，验证截断。"
+    },
+    {
+      "id": "events",
+      "prompt": "只统计落地页访问量和注册率。",
+      "should_trigger": false,
+      "expected_output": "仅查询数据。"
+    },
+    {
+      "id": "api",
+      "prompt": "修复后台页面调用的订单接口超时，前端保持原样。",
+      "should_trigger": false,
+      "expected_output": "只排查接口。"
+    },
+    {
+      "id": "docs",
+      "prompt": "整理 Figma 文件的链接，输出一份清单。",
+      "should_trigger": false,
+      "expected_output": "只整理链接。"
+    },
+    {
+      "id": "private",
+      "prompt": "给私有项目设计控制台首页，用来发现服务异常。",
+      "should_trigger": true,
+      "expected_output": "围绕异常发现和处置验证，允许图表主导首屏。"
+    },
+    {
+      "id": "metrics",
+      "prompt": "只查控制台首页点击量。",
+      "should_trigger": false,
+      "expected_output": "只查数据。"
+    },
+    {
+      "id": "art",
+      "prompt": "数字艺术节的网页设计可以自由发挥。",
+      "should_trigger": true,
+      "expected_output": "结合活动内容探索，独立选择方向，不套固定风格。"
+    },
+    {
+      "id": "links",
+      "prompt": "整理摄影作品集的下载地址。",
+      "should_trigger": false,
+      "expected_output": "只整理地址。"
+    },
+    {
+      "id": "theme-statistics",
+      "prompt": "只统计主题切换次数，不动界面。",
+      "should_trigger": false,
+      "expected_output": "查询数据，跳过界面设计。"
     }
   ]
 }

@@ -1,7 +1,7 @@
 ---
 name: frontend-e2e
-version: 0.1.0
-description: "需要跨页面或逐字段的验收矩阵时调用。日常交互在 ui-design 内复用项目测试。"
+version: 0.2.0
+description: "需要跨页面或逐字段的验收矩阵时调用。日常交互在 ui-design 内复用项目测试。触发词：跨页验收、跨页面验收、逐字段验收、逐字段核对、浏览器回归、端到端验收、全链路验收、验收矩阵、多端回归。"
 license: MIT
 category: software-development
 platforms: [macos, linux]
@@ -17,6 +17,8 @@ metadata:
 
 
 # 前端浏览器结构化验收（E2E）
+
+按项目约定与可观察结果判断。设计有意重叠时，实际检查可读性、焦点与点击命中。透明层拦截操作属于缺陷，视觉层叠本身不判失败。把审美偏好与阻断操作的问题分开记录。
 
 唯一入口：[ui-design](../ui-design/SKILL.md)；验收依据：[评审标准](https://github.com/webkubor/dev-skills/blob/main/ui-craft/docs/frontend-review-standard.md)。本方法逐区、逐字段、逐交互对照项目契约，产出通过项、差异与未验证项。
 
