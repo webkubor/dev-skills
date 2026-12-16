@@ -8,8 +8,8 @@
 
 | 用户要完成的事 | 唯一负责的 skill |
 |---|---|
+| 设计页面视觉、布局、交互与动效 | [gemini-frontend-design](../../skills/gemini-frontend-design/SKILL.md) |
 | 根据现有稿件或网站还原页面 | ui-restore |
-| 自定义拖拽的速度交接、落点预测与中途接管 | apple-design |
 | 验证跨页任务、字段与状态 | frontend-e2e |
 
 ## 交付验收

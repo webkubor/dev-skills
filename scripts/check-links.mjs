@@ -36,6 +36,9 @@ function walk(dir, out = []) {
 }
 
 const files = ['skills', 'docs', 'ui-craft/docs'].flatMap((d) => walk(join(ROOT, d)))
+for (const entry of ['README.md', 'ui-craft/README.md', 'ui-craft/README.en.md', 'ui-craft/llms.txt']) {
+  files.push(join(ROOT, entry))
+}
 const errors = []
 const ownUrls = new Set()
 const LINK = /\[[^\]]*\]\(([^)\s]+)\)/g
@@ -55,6 +58,8 @@ for (const file of files) {
       continue
     }
     if (/^[a-z]+:/i.test(target) || target.startsWith('/')) continue
+    // 根 README 还链接到相邻仓库，独立检出只校验本仓路径。
+    if (file === join(ROOT, 'README.md') && target.startsWith('../')) continue
     if (!existsSync(resolve(dirname(file), target))) {
       errors.push(`${relative(ROOT, file)}: 相对链接不存在 → ${target}`)
     }

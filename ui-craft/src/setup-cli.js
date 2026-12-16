@@ -10,7 +10,7 @@ import {
 
 const SKILL_REPO = 'https://github.com/webkubor/logo-brand-designer.git'
 // ui-craft 并入 dev-skills 后，仓根 skills/ 里还有 git 与产品类 skill；setup 只铺 UI 这几个。
-const UI_SKILLS = ['ui-design', 'ui-restore', 'apple-design', 'frontend-e2e']
+export const UI_SKILLS = ['ui-design', 'gemini-frontend-design', 'ui-restore', 'frontend-e2e']
 const VITE_CONFIGS = ['vite.config.js', 'vite.config.ts', 'vite.config.mjs', 'vite.config.mts']
 
 function stamp() {

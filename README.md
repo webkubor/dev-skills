@@ -14,6 +14,7 @@ AI 找项目靠的是「用户怎么问」，不是项目自称是什么。所�
 | 帮我写 PRD，验收标准怎么写？十个需求先做哪个？ | `prd`、`prioritization` |
 | 指标掉了怎么查？要不要做 A/B？埋点怎么设计？ | `product-analytics`、`experiment-design`、`tracking-plan` |
 | 让 AI 做的页面更好看，按项目设计规范来 | `ui-design` |
+| [gemini-frontend-design](./skills/gemini-frontend-design/) | 页面视觉、布局、交互、动效和截图评审 |
 | 照着 Figma / 截图还原页面，找出哪里不像 | `ui-restore` |
 | 我不会写代码，怎么和异地团队一起做项目？多人改冲突了怎么办？ | `gitflow` |
 | AI 改完代码，怎么提交给团队、怎么提 PR？ | `gitflow` → `pr-contributor` |
@@ -53,7 +54,6 @@ AI 找项目靠的是「用户怎么问」，不是项目自称是什么。所�
 |---|---|
 | [ui-design](./skills/ui-design/) | **UI 唯一入口**：从项目设计契约、方向和 tokens，到实现与验收 |
 | [ui-restore](./skills/ui-restore/) | 按 Figma、PRD 或截图还原页面，追踪视觉偏差根因 |
-| [apple-design](./skills/apple-design/) | 自定义拖拽松手后的速度交接与中途接管 |
 | [frontend-e2e](./skills/frontend-e2e/) | 跨页面、逐字段的浏览器验收矩阵 |
 
 配套的可选 CLI（配色对比度检查、computed style 采样、Vite 接线、评审记录校验）在 [`ui-craft/`](./ui-craft/)，说明见 [ui-craft/README.md](./ui-craft/README.md)。
@@ -98,7 +98,7 @@ bash install.sh prd --uninstall
 ```
 dev-skills/
 ├── install.sh                 # 统一安装入口
-├── skills/                    # 全部 22 个 skill，平铺：产品 14 · UI 4 · Git 4
+├── skills/                    # 按目录平铺产品、UI 和工程技能
 ├── ui-craft/                  # UI 可选 CLI（src、test、docs、assets）
 ├── docs/                      # product.md（产品类说明）、changelog/（并入前各仓的变更记录）
 ├── scripts/                   # check-skills.sh · check-links.mjs · install-skill.py

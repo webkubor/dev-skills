@@ -91,8 +91,8 @@ npx skills add webkubor/dev-skills
 | Skill | 适合处理 |
 |---|---|
 | [ui-design](../skills/ui-design/SKILL.md) | **唯一入口**：从项目设计契约、方向和 tokens，到实现与验收 |
+| [gemini-frontend-design](../skills/gemini-frontend-design/SKILL.md) | 页面视觉、布局、交互、动效和截图评审 |
 | [ui-restore](../skills/ui-restore/SKILL.md) | 按 Figma、PRD 或截图还原页面并追踪视觉偏差根因 |
-| [apple-design](../skills/apple-design/SKILL.md) | 自定义拖拽松手后的速度交接与中途接管 |
 | [frontend-e2e](../skills/frontend-e2e/SKILL.md) | 页面结构、字段与交互的浏览器验收 |
 
 ## 真实评审，不把检查工具当审美

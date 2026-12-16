@@ -10,7 +10,7 @@ Route personal UI work through `ui-design`. Each distinct job has one owner. Imp
 
 ## Key files
 
-- `../skills/`: the UI skills (ui-design, ui-restore, apple-design, frontend-e2e) live at the dev-skills repo root since 2026-12-08; keep their links and frontmatter valid.
+- `../skills/`: the UI skills (ui-design, gemini-frontend-design, ui-restore, frontend-e2e) live at the dev-skills repo root since 2026-12-08; keep their links and frontmatter valid.
 - `README.md` / `README.en.md` / `llms.txt`: Chinese-first product definition and installation guidance; update both README languages and the machine-readable summary together.
 - `docs/frontend-review-standard.md`: source of truth for UI review criteria.
 - `src/`: optional CLI; retain its zero runtime dependency design and actionable color correction values.

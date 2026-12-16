@@ -60,8 +60,8 @@ When a project already has a design contract, the skill follows it. If the user 
 | Skill | Use it for |
 |---|---|
 | [ui-design](../skills/ui-design/SKILL.md) | **Single entry point**: project design contract, direction, tokens, implementation and acceptance |
+| [gemini-frontend-design](../skills/gemini-frontend-design/SKILL.md) | Page layout, interactions, motion and visual review |
 | [ui-restore](../skills/ui-restore/SKILL.md) | Rebuild from Figma, product requirements or screenshots and trace visual differences |
-| [apple-design](../skills/apple-design/SKILL.md) | Release velocity, projected snap targets and interrupted gestures |
 | [frontend-e2e](../skills/frontend-e2e/SKILL.md) | Browser acceptance for page structure, fields and interactions |
 
 ## GEO and machine-readable overview

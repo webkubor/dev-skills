@@ -1,13 +1,22 @@
 /** setup 纯逻辑：包管理器探测、安装命令、scripts 注入、技能挑选与 vite.config 幂等改写。 */
 import test from 'node:test'
+import { existsSync } from 'node:fs'
+import { UI_SKILLS } from '../src/setup-cli.js'
 import assert from 'node:assert/strict'
 import {
   detectPackageManager, installArgs, injectScripts, selectSkills, rewriteViteConfig, SETUP_PLUGINS, SELF_DEP,
 } from '../src/setup.js'
 
+test('setup 随附的 UI 技能均有可读的仓内入口', () => {
+  assert.ok(UI_SKILLS.includes('gemini-frontend-design'))
+  for (const name of UI_SKILLS) {
+    assert.ok(existsSync(new URL(`../../skills/${name}/SKILL.md`, import.meta.url)), name)
+  }
+})
+
 test('selectSkills 只装缺失的 skill，已存在的跳过不覆盖', () => {
-  const r = selectSkills(['apple-design', 'frontend-e2e', 'ui-restore'], ['frontend-e2e'])
-  assert.deepEqual(r.toInstall, ['apple-design', 'ui-restore'])
+  const r = selectSkills(['gemini-frontend-design', 'frontend-e2e', 'ui-restore'], ['frontend-e2e'])
+  assert.deepEqual(r.toInstall, ['gemini-frontend-design', 'ui-restore'])
   assert.deepEqual(r.skipped, ['frontend-e2e'])
   assert.deepEqual(selectSkills([], ['x']).toInstall, [])
 })

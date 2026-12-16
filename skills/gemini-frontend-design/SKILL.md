@@ -5,7 +5,7 @@ license: Apache-2.0
 metadata:
   author: Google Gemini
   origin: gemini-original
-  version: "1.0.0"
+version: "1.0.0"
 ---
 
 # Gemini Frontend Design

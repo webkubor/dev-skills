@@ -2,6 +2,10 @@
 
 各 skill 的功能变更记录在各自目录内：`skills/pr-contributor/CHANGELOG.md`、`skills/release-sync/CHANGELOG.md`。本文件只记集合仓层面的结构性变更。
 
+## 未发布
+
+- 按维护者要求清理已退役的设计技能入口。安装程序与中英文说明统一使用仓内的 `gemini-frontend-design`，并检查分发清单和说明中的链接。
+
 ## [2.2.0] - 2026-12-15
 
 - 由 owner 提出「让 AI 真正具备代码架构意识（类型、API、业务入口、复用工具包、高内聚低耦合、少写垃圾代码）」触发：
