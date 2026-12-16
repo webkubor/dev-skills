@@ -1,6 +1,6 @@
 ---
 name: ui-design
-description: 项目 UI 设计入口。开放源码项目的 UI 设计使用 `gemini-frontend-design` 统一视觉和交互，使用 `modern-web-guidance` 选择浏览器能力、核对兼容性和降级方式。
+description: 项目 UI 设计入口。所有官网、Web App 与可视化界面的设计统一使用 `gemini-frontend-design`（含 `owner-baseline.md`）统一视觉和交互，使用 `modern-web-guidance` 选择浏览器能力、核对兼容性和降级方式。
 version: "1.0.0"
 ---
 
@@ -8,7 +8,7 @@ version: "1.0.0"
 
 1. **先看 LOGO。** 新建或重做标志时调用独立的 `logo-brand-designer`。找到项目实际使用的标志和对应品牌规范。已有正式主色就沿用；标志为单色或有多个颜色时，先查品牌定义。个人站可用头像作标识，主题色可独立依据内容和作者的参考来定。
 2. **把主题色落到项目 tokens。** 从品牌主色建立色阶，为背景、文字、主操作、选中和焦点分配用途，补齐中性色与成功、警告、错误色。检查实际前景与背景组合的对比度，复用已有 token 名称。
-3. **整套设计一起定。** 加载已安装的 `gemini-frontend-design`，以用户参考和前两步确定的品牌为输入。缺少本地技能时读取[上游 SKILL.md](https://raw.githubusercontent.com/google-gemini/demolab/main/skills/gemini-frontend-design/SKILL.md)。先定所有页面共用的字体层级、间距、材质、控件状态和动效，再用真实内容贯通一条跨页路径。在桌面和手机上点过这条路径，确认整套方向后推广到其余页面。
+3. **整套设计一起定。** 加载本地唯一规范源 `gemini-frontend-design`（及其 `references/owner-baseline.md`），以用户参考和前两步确定的品牌为输入（若未安装则运行 `dev-skills/install.sh gemini-frontend-design`）。先定 `DESIGN.md` 与所有页面共用的字体层级、间距、材质、控件状态和动效，再用真实内容贯通一条跨页路径。在桌面和手机上点过这条路径，确认整套方向后推广到其余页面。
 
 4. **用 modern-web-guidance 做实现决策。** 按[上游安装说明](https://github.com/GoogleChrome/modern-web-guidance)运行 `npx modern-web-guidance@latest install`。涉及 CSS、动画或浏览器 API 时，按功能用英文查询并读取相关指南，核对目标设备支持和回退，然后在实际页面验证。
 
