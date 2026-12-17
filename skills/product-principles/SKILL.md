@@ -1,7 +1,7 @@
 ---
 name: product-principles
-description: 产品哲学与判断顺序：用户功能、用户反馈、更新日志、用户贡献做成一条线；PDCA 闭环；判断力先于执行效率。适用于定产品方向、排功能优先级、写发版更新日志前想清楚「这条从哪来、给谁看」、回答「我们做产品的原则是什么」。触发词：产品哲学、产品原则、一条线、用户反馈闭环、更新日志写给谁、用户贡献、PDCA、判断优先顺序。
-version: 1.1.0
+description: 产品哲学与判断顺序：用户功能、用户反馈、更新日志、用户贡献做成一条线；PDCA 闭环；功能可用只是底线、UI 与体验不好看就是 Bug、真实产品交互 Demo、Onboarding 多版本打磨、统一设计语言、AI 负责实现而人主导判断与审美。适用于定产品方向、排功能优先级、写发版更新日志前想清楚「这条从哪来、给谁看」、回答「我们做产品的原则是什么」。触发词：产品哲学、产品原则、一条线、用户反馈闭环、更新日志写给谁、用户贡献、PDCA、判断优先顺序、审美决策、产品品质。
+version: 1.2.0
 license: MIT
 author: webkubor
 category: product
@@ -19,6 +19,18 @@ owner 原话（2026-12-04）：**用户功能、用户反馈、更新日志、�
 - 什么时候必须带更新日志、没写能不能部署，是各项目自己的发版门禁（CortexOS 舰队见其 `agent_governance` §1.5 ⑤），本 skill 不重复规定。
 
 更新日志的写法（标题、分段、措辞）按 writing-standard-skills 的 `release-notes`。本 skill 只管「为什么要连成一条线」。
+
+## 产品品质与人机分工
+
+owner 原话（2026-12-17）：**UI 不好看就是 Bug，动画不优美、体验不自然就是 Bug。**
+
+- **功能可用只是基本要求**：跑通逻辑只是底线；视觉粗糙、动效生硬、交互别扭同样按 Bug 处理，不拿“能用就行”当验收标准。
+- **所有 Demo 尽可能使用真实产品交互**：展示能力优先用真实可操作的产品界面与真实数据，不用假动画或脱离产品的壳子充数。
+- **首次体验值得反复打磨**：即使用户一辈子只看一次的 Onboarding，也值得打磨四五个版本；首次上手决定了产品信任感。
+- **整个产品必须拥有统一的设计语言**：同一产品内的视觉层级、交互节奏与文案语气必须一致，不东拼西凑。
+- **AI 负责实现，产品判断和审美决策由人主导**：AI 负责高效落地、给出可对比的真实方案并守住底线；做什么、什么好看、什么体验对味，由人拍板。
+
+具体视觉与交互硬红线见 [ui-design](https://github.com/webkubor/dev-skills/blob/main/skills/ui-design/SKILL.md) 与 [个人设计基线](https://github.com/webkubor/dev-skills/blob/main/skills/gemini-frontend-design/references/owner-baseline.md)；产品界面文案见 `writing-standard-skills` 的 `ui-copy`。
 
 ## 判断优先顺序
 

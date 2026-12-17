@@ -4,6 +4,13 @@
 
 ## 未发布
 
+- 由 owner（2026-12-17）明确设计、动效、体验与产品哲学硬标准（「UI 不好看就是 Bug，动画不优美、体验不自然就是 Bug」；视觉 7 条禁令与层级要求、交互 5 条原则、产品哲学 5 条与人机分工）：
+  - `skills/gemini-frontend-design/references/owner-baseline.md` 新增「视觉与交互硬红线」，同步更新场景、真实交互 Demo 与 Onboarding 多轮打磨口径。
+  - `skills/ui-design/SKILL.md`（1.3.0）将“审美与体验不好看即 Bug”“统一设计语言”“AI 负责实现、人主导判断和审美”写入顶层取舍，并指向 `writing-standard-skills` 的 `ui-copy`。
+  - `skills/ui-design/references/owner-motion-preferences.md` 前置空间连续性、即刻反馈、日常克制/关键时刻仪式感、按需展开四条动效铁律。
+  - `ui-craft/docs/frontend-review-standard.md` 将过度卡片化/容器套容器、功能页 Slogan/无意义装饰小字、缺乏空间连续性或即时反馈纳入首屏否决与体验 Bug 口径。
+  - `skills/product-principles/SKILL.md`（1.2.0）新增「产品品质与人机分工」五条原则。
+
 - 按维护者要求分开设计与首屏验收。新增可离线运行的 Ripple 交互示例、浏览器截图和逐图验收记录。
 
 - 按维护者要求统一个人开源与私有项目的设计入口。新建、借鉴、还原、修复和评审分别处理。将风格、动效和工作台布局改为按场景取用的参考，补充正反例与行为验收。
