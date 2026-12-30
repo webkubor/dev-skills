@@ -1,6 +1,6 @@
 // 通用架构边界与代码卫生门禁（零外部依赖，可直接复制到目标仓库 scripts/ 或 tests/）。
 // 用法：node --test scripts/arch-guard.test.mjs
-// 按项目需要调整 ROOTS / MAX_LINES / ALLOW_LARGE_FILES。
+// 按项目需要调整 SCAN_DIRS / MAX_LINES / ALLOW_LARGE_FILES。
 import test from 'node:test'
 import assert from 'node:assert/strict'
 import { readdirSync, readFileSync, statSync } from 'node:fs'
@@ -10,11 +10,14 @@ const ROOT = process.cwd()
 const SCAN_DIRS = ['src', 'web/src', 'frontend/src', 'server']
 const CODE_EXT = new Set(['.ts', '.tsx', '.js', '.mjs', '.vue'])
 const MAX_LINES = 600
+const MAX_CONSECUTIVE_COMMENT_LINES = 3
 
 // 历史大文件豁免清单（只减不增）：填相对仓库根路径，例如 'src/views/LegacyPage.vue'
 const ALLOW_LARGE_FILES = new Set([])
 // 允许裸 fetch 的底层适配文件（如 API client 本身）
 const ALLOW_RAW_FETCH_IN_UI = new Set([])
+// 历史长注释豁免清单（只减不增）
+const ALLOW_LEGACY_COMMENTS = new Set([])
 
 function walk(dir, out = []) {
   let entries = []
@@ -65,6 +68,45 @@ test(`arch-guard: 单文件行数不超过 ${MAX_LINES} 行（防巨无霸垃圾
     if (ALLOW_LARGE_FILES.has(r)) continue
     const lines = readFileSync(file, 'utf8').split('\n').length
     if (lines > MAX_LINES) violations.push(`${r}: ${lines} 行（上限 ${MAX_LINES}，请按职责拆分）`)
+  }
+  assert.deepEqual(violations, [])
+})
+
+test('arch-guard: 注释收敛（禁止大段注释块、历史过程叙述与被注释掉的废弃代码）', () => {
+  const violations = []
+  const historyNoise = /\b(202\d-\d{2}-\d{2}|MR\s*!\d+|PR\s*#\d+|issue\s*#\d+)\b|踩坑|实测通过|排查过程/i
+  const commentedCode = /^\/\/\s*(import\s|export\s|const\s|let\s|var\s|function\s|return\s|if\s*\(|for\s*\(|await\s)/
+
+  for (const file of files) {
+    const r = rel(file)
+    if (ALLOW_LEGACY_COMMENTS.has(r)) continue
+    const lines = readFileSync(file, 'utf8').split('\n')
+    let commentRun = 0
+    let codeCommentRun = 0
+
+    for (let i = 0; i < lines.length; i++) {
+      const trimmed = lines[i].trim()
+      if (trimmed.startsWith('//')) {
+        commentRun++
+        if (commentRun === MAX_CONSECUTIVE_COMMENT_LINES + 1) {
+          violations.push(`${r}:${i + 1} 连续注释超过 ${MAX_CONSECUTIVE_COMMENT_LINES} 行，规则请移入 docs/ 或 Spec，代码只留一行指针`)
+        }
+        if (historyNoise.test(trimmed)) {
+          violations.push(`${r}:${i + 1} 注释包含日期/单号或排查过程，请放进 commit 或 MR 描述`)
+        }
+        if (commentedCode.test(trimmed)) {
+          codeCommentRun++
+          if (codeCommentRun === 3) {
+            violations.push(`${r}:${i + 1} 疑似保留了被注释掉的废弃代码，请直接删除（git 有历史）`)
+          }
+        } else {
+          codeCommentRun = 0
+        }
+      } else {
+        commentRun = 0
+        codeCommentRun = 0
+      }
+    }
   }
   assert.deepEqual(violations, [])
 })
